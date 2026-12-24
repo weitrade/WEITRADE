@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Weitrade
 
 Weitrade is a multi-vendor marketplace for independent Rwandan sellers and the customers who shop local. It is built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Supabase Auth/Postgres/RLS/Storage, and Zod.
@@ -152,3 +153,21 @@ Key guarantees enforced in the database, not just the UI:
 ## Project guidance
 
 See [`AGENTS.md`](./AGENTS.md) for repository conventions and the required workflow before changing this codebase.
+=======
+## Hi there 👋
+
+<!--
+**weitrade/WEITRADE** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+
+Here are some ideas to get you started:
+
+- 🔭 I’m currently working on ...
+- 🌱 I’m currently learning ...
+- 👯 I’m looking to collaborate on ...
+- 🤔 I’m looking for help with ...
+- 💬 Ask me about ...
+- 📫 How to reach me: ...
+- 😄 Pronouns: ...
+- ⚡ Fun fact: ...
+-->
+>>>>>>> 2c3c916aa822893b158c3a7c0cff3daa295ce4ad
