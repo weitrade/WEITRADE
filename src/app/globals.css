@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Weitrade design tokens
+   White, marine blue and navy.
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-canvas: #ffffff;
+  --color-canvas-deep: #edf4ff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f6fc;
+  --color-ink: #0b1934;
+  --color-ink-soft: #243b60;
+  --color-muted: #526582;
+  --color-line: #dce5f2;
+  --color-line-strong: #b6cae5;
+
+  /* Marketplace blue */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bad8ff;
+  --color-brand-300: #8abfff;
+  --color-brand-400: #529dff;
+  --color-brand-500: #277df6;
+  --color-brand-600: #0761e5;
+  --color-brand-700: #0751bf;
+  --color-brand-800: #0a3e93;
+  --color-brand-900: #092c68;
+  --color-brand-950: #041c49;
+
+  /* Interface accents */
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bad8ff;
+  --color-accent-300: #8abfff;
+  --color-accent-400: #529dff;
+  --color-accent-500: #277df6;
+  --color-accent-600: #0761e5;
+  --color-accent-700: #0751bf;
+  --color-accent-800: #0a3e93;
+  --color-accent-900: #092c68;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+
+  /* Bright highlights */
+  --color-lime-300: #8abfff;
+  --color-lime-400: #529dff;
+  --color-lime-500: #277df6;
+  --color-lime-600: #0761e5;
+
+  /* Light accents on dark surfaces */
+  --color-gold-300: #bfe1ff;
+  --color-gold-400: #8ecbff;
+  --color-gold-500: #3899ff;
+
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-200: #bfdbfe;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+
+  --color-clay: #0759d5;
+  --color-clay-dark: #08429d;
+  --radius-card: 0.7rem;
+  --radius-panel: 0.875rem;
+
+  --shadow-soft:
+    0 1px 2px rgb(10 36 80 / 0.04), 0 10px 26px -18px rgb(10 36 80 / 0.2);
+  --shadow-lift:
+    0 6px 14px rgb(10 36 80 / 0.06), 0 30px 60px -28px rgb(10 36 80 / 0.34);
+  --shadow-glow:
+    0 0 0 1px rgb(0 99 240 / 0.14), 0 18px 44px -20px rgb(0 99 240 / 0.45);
+  --shadow-header: 0 1px 0 rgb(10 36 80 / 0.06);
+
+  --animate-fade-up: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-modal-in: modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Base styles and component-state tokens
+   -------------------------------------------------------------------------- */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 76%, transparent);
+  }
+
+  img,
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.125rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 9999px;
+    background-color: var(--color-brand-900);
+    color: #fff;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lift);
+    transition: transform 0.18s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  /* Soft green editorial wash used behind hero and page headers. */
+  .hero-wash {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(52rem 28rem at 92% 8%, rgb(249 201 79 / 0.22), transparent 62%),
+      radial-gradient(46rem 26rem at 4% 34%, rgb(46 127 245 / 0.18), transparent 66%),
+      linear-gradient(180deg, #f0faf4 0%, #f7fcf9 55%, var(--color-canvas) 100%);
+  }
+
+  /* Compact emerald header band for public pages. */
+  .page-hero {
+    background-color: var(--color-brand-900);
+    background-image:
+      radial-gradient(42rem 22rem at 92% -12%, rgb(249 201 79 / 0.32), transparent 62%),
+      radial-gradient(34rem 20rem at 4% 120%, rgb(46 127 245 / 0.42), transparent 68%),
+      linear-gradient(120deg, var(--color-brand-950) 0%, var(--color-brand-800) 62%, var(--color-brand-700) 100%);
+    color: #fff;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      rgb(12 36 28 / 0.14) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  .dot-grid-light {
+    background-image: radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.2) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .noise-panel {
+    background-image:
+      radial-gradient(circle at 18% 14%, rgb(255 255 255 / 0.12), transparent 38%),
+      radial-gradient(circle at 88% 6%, rgb(96 174 255 / 0.34), transparent 38%),
+      radial-gradient(circle at 6% 96%, rgb(46 127 245 / 0.26), transparent 42%),
+      linear-gradient(140deg, var(--color-brand-900), var(--color-brand-950));
+  }
+
+  .surface-glass {
+    background-color: color-mix(in srgb, var(--color-surface) 76%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .card-hover {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-brand-200);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(120deg, var(--color-brand-700), var(--color-accent-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  #main-content { scroll-margin-top: 8rem; }
+  .market-label {
+    @apply text-xs font-bold uppercase tracking-[0.14em];
+  }
+  .market-title {
+    @apply font-display text-2xl font-extrabold leading-tight tracking-[-0.04em] sm:text-3xl;
+  }
+  .market-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-700 underline-offset-4 hover:underline;
+  }
+  .market-hero {
+    color: white;
+    background:
+      radial-gradient(ellipse at 79% 50%, #095bd5 0%, transparent 48%),
+      linear-gradient(115deg, #021945, #073e9a);
+  }
+  .market-stage {
+    height: clamp(10rem, 45vw, 28rem);
+  }
+  .market-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-radial-gradient(ellipse at 50% 52%, transparent 0 43px, #a7dfff26 44px, transparent 45px);
+    mask-image: radial-gradient(ellipse, black 60%, transparent 73%);
+  }
+  .market-seller {
+    background: radial-gradient(ellipse at right top, #1161da, transparent 70%), #062354;
+  }
+  .department-link {
+    @apply flex min-w-0 flex-col items-center justify-center gap-2 rounded-card border border-line bg-surface px-1 py-4 text-center text-xs font-semibold leading-tight text-ink transition-colors hover:border-brand-300 hover:bg-brand-50 sm:text-sm;
+    overflow-wrap: anywhere;
+  }
+  .department-link svg { color: var(--color-brand-700); }
+  .department-link:nth-child(3n + 2) svg { color: var(--color-clay); }
+  .department-link:nth-child(3n) svg { color: var(--color-accent-700); }
+  @media (width < 48rem) {
+    .market-stage { margin-top: -2.5rem; }
+  }
+}
+
+@layer components {
+  .discovery-field {
+    @apply flex min-w-0 flex-1 flex-col gap-1 text-sm font-semibold text-ink-soft;
+  }
+  .discovery-field select {
+    @apply h-11 w-full min-w-0 rounded-xl border border-line-strong bg-white px-2 text-base font-normal text-ink focus:border-brand-700;
+  }
+}
+
+/* Workspace navigation keeps its own contrast on the navy surface. */
+.workspace-rail {
+ --color-surface:#102f66;
+ --color-surface-muted:#153976;
+ --color-ink:#fff;
+ --color-ink-soft:#eff6ff;
+ --color-muted:#bfd4f7;
+ --color-line:#254676;
+ --color-brand-50:#1b4588;
+ --color-brand-600:#a3caff;
+ --color-brand-700:#fff;
+ --color-brand-900:#fff;
+ color:white;
+ background:linear-gradient(165deg,#041e50,#001539);
+}
+.workspace-rail a[aria-current=page] svg {color:white}
+.workspace-rail nav a {min-height:42px;border-radius:8px}
+.workspace-rail nav {scrollbar-width:thin;scrollbar-color:#325286 transparent}
+.dashboard-tile {background:linear-gradient(120deg,#0350d8,#0073ee)}
+.dashboard-tile:nth-child(2) {background:linear-gradient(120deg,#00783f,#00854e)}
+.dashboard-tile:nth-child(3) {background:linear-gradient(120deg,#6120cf,#8532e3)}
+.dashboard-tile:nth-child(4) {background:linear-gradient(120deg,#ffa408,#ffd154);color:#271b04}
+
+/* Night surfaces retain the marketplace blues and seller artwork. */
+html.night {
+ color-scheme:dark;
+ --color-canvas:#080f20;--color-canvas-deep:#0b162e;
+ --color-surface:#101e36;--color-surface-muted:#142540;
+ --color-ink:#f0f6ff;--color-ink-soft:#d1dff7;--color-muted:#afc3df;
+ --color-line:#2c405e;--color-line-strong:#486182;
+ --color-brand-50:#192f51;--color-accent-50:#192f51;
+}
+.night :is(.bg-white,.bg-white\/90,.bg-white\/95,.bg-white\/80){background-color:var(--color-surface)}
+.night :is(.text-brand-600,.text-brand-700,.text-brand-800,.text-brand-900,.text-brand-950,.text-accent-700,.text-accent-800,.text-clay,.market-link){color:#94c5ff}
+.night :is(.bg-brand-100,.bg-accent-100,.hover\:bg-brand-100:hover,.hover\:bg-white:hover){background-color:#253e65}
+.night :is(.text-brand-700,.text-brand-800,.text-brand-900,.text-brand-950,.market-link):hover{color:#cfebff}
+.night :is(select,input,textarea) {color-scheme:dark}
+.night option {background:#101e36;color:#f0f6ff}
+.night :is(.bg-brand-600,.bg-brand-700,.bg-clay,.bg-brand-950):is(button,a){color:white}
+.night .workspace-rail a {color:#f1f6ff}
+.night .storefront-hero{background:var(--color-canvas-deep)!important}
+
+.night .text-brand-50 {color:#eff6ff}
+.night :is(.bg-amber-300,.bg-gold-300),.night :is(.bg-amber-300,.bg-gold-300):hover {color:#041c49}
+.night .text-danger-700 {color:#ffacae}
+.night .bg-danger-50 {background-color:#421e30}
+
+.night .discovery-field select {background:var(--color-surface);color:var(--color-ink)}
+.night .store-label {color:#a5d1ff!important}

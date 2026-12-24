@@ -1,0 +1,37 @@
+[
+  {
+    "width": 320,
+    "height": 2699,
+    "over": 0,
+    "department": 725.3125,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 2526,
+    "over": 0,
+    "department": 695.3125,
+    "violations": []
+  },
+  {
+    "width": 768,
+    "height": 2107,
+    "over": 0,
+    "department": 607.484375,
+    "violations": []
+  },
+  {
+    "width": 1024,
+    "height": 1908,
+    "over": 0,
+    "department": 713.609375,
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 1858,
+    "over": 0,
+    "department": 735.578125,
+    "violations": []
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "mode": "signin",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signin",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signin",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signin",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signin",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signup",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signup",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signup",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signup",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "signup",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "forbidden",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "forbidden",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "forbidden",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "forbidden",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "forbidden",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "start",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "start",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "start",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "start",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "start",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step1",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step1",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step1",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step1",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step1",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step2",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step2",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step2",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step2",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step2",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step3",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step3",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step3",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step3",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step3",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step4",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step4",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step4",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step4",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step4",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step5",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step5",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step5",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step5",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "step5",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "changes_requested",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "changes_requested",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "changes_requested",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "changes_requested",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "changes_requested",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "rejected",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "rejected",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "rejected",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "rejected",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "rejected",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "approved",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "approved",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "approved",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "approved",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "approved",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "pending",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "pending",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "pending",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "pending",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "pending",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "suspended",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "suspended",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "suspended",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "suspended",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "suspended",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

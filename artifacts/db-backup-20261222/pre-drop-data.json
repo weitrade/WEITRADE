@@ -1,0 +1,68 @@
+[
+  {
+    "backup": {
+      "auth_users": [
+        {
+          "created_at": "2026-12-19T21:40:56.682973+00:00",
+          "email": "princerich84@gmail.com",
+          "email_confirmed_at": "2026-12-19T21:40:56.697257+00:00",
+          "id": "0d663418-09d1-4c74-b10f-7d6d31062f15"
+        },
+        {
+          "created_at": "2026-12-19T16:07:47.152339+00:00",
+          "email": "weitradegroupe@gmail.com",
+          "email_confirmed_at": "2026-12-19T16:07:47.174418+00:00",
+          "id": "3f93caa0-1f01-4b99-94e4-0c65f4889793"
+        }
+      ],
+      "profiles": [
+        {
+          "avatar_url": null,
+          "bio": null,
+          "created_at": "2026-12-19T16:07:47.151163+00:00",
+          "email": "weitradegroupe@gmail.com",
+          "full_name": "weitradegroupe",
+          "id": "3f93caa0-1f01-4b99-94e4-0c65f4889793",
+          "phone": null,
+          "updated_at": "2026-12-19T16:07:47.151163+00:00"
+        },
+        {
+          "avatar_url": null,
+          "bio": null,
+          "created_at": "2026-12-19T21:40:56.68189+00:00",
+          "email": "princerich84@gmail.com",
+          "full_name": "princerich84",
+          "id": "0d663418-09d1-4c74-b10f-7d6d31062f15",
+          "phone": null,
+          "updated_at": "2026-12-19T21:40:56.68189+00:00"
+        }
+      ],
+      "user_roles": [
+        {
+          "created_at": "2026-12-19T16:07:47.151163+00:00",
+          "granted_by": null,
+          "id": "e7c1e114-0e65-48da-9bbd-e776003861a5",
+          "role": "customer",
+          "updated_at": "2026-12-19T16:07:47.151163+00:00",
+          "user_id": "3f93caa0-1f01-4b99-94e4-0c65f4889793"
+        },
+        {
+          "created_at": "2026-12-19T16:08:16.974013+00:00",
+          "granted_by": null,
+          "id": "533195eb-93d2-4894-b1c5-596d17f1df84",
+          "role": "admin",
+          "updated_at": "2026-12-19T16:08:16.974013+00:00",
+          "user_id": "3f93caa0-1f01-4b99-94e4-0c65f4889793"
+        },
+        {
+          "created_at": "2026-12-19T21:40:56.68189+00:00",
+          "granted_by": null,
+          "id": "35a73c3f-ca0a-4c83-91f0-49c79b6c8201",
+          "role": "customer",
+          "updated_at": "2026-12-19T21:40:56.68189+00:00",
+          "user_id": "0d663418-09d1-4c74-b10f-7d6d31062f15"
+        }
+      ]
+    }
+  }
+]

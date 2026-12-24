@@ -1,0 +1,270 @@
+[
+  {
+    "name": "home",
+    "width": 390,
+    "over": 0,
+    "height": 9605,
+    "head": "Rwanda's shops.\nOne digital mall.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "home",
+    "width": 1440,
+    "over": 0,
+    "height": 4821,
+    "head": "Rwanda's shops.\nOne digital mall.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "home",
+    "width": 320,
+    "over": 0,
+    "height": 8370,
+    "head": "Rwanda's shops.\nOne digital mall.",
+    "targets": 21
+  },
+  {
+    "name": "home",
+    "width": 768,
+    "over": 0,
+    "height": 5506,
+    "head": "Rwanda's shops.\nOne digital mall.",
+    "targets": 21
+  },
+  {
+    "name": "categories",
+    "width": 390,
+    "over": 0,
+    "height": 4007,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "categories",
+    "width": 1440,
+    "over": 0,
+    "height": 1726,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 22,
+    "issues": []
+  },
+  {
+    "name": "categories",
+    "width": 320,
+    "over": 0,
+    "height": 4402,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 21
+  },
+  {
+    "name": "categories",
+    "width": 768,
+    "over": 0,
+    "height": 2584,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 22
+  },
+  {
+    "name": "search",
+    "width": 390,
+    "over": 0,
+    "height": 3327,
+    "head": "Find it across every shop.",
+    "targets": 22,
+    "issues": []
+  },
+  {
+    "name": "search",
+    "width": 1440,
+    "over": 0,
+    "height": 1931,
+    "head": "Find it across every shop.",
+    "targets": 22,
+    "issues": []
+  },
+  {
+    "name": "search",
+    "width": 320,
+    "over": 0,
+    "height": 3662,
+    "head": "Find it across every shop.",
+    "targets": 22
+  },
+  {
+    "name": "search",
+    "width": 768,
+    "over": 0,
+    "height": 2499,
+    "head": "Find it across every shop.",
+    "targets": 22
+  },
+  {
+    "name": "products",
+    "width": 390,
+    "over": 0,
+    "height": 3247,
+    "head": "Real products from approved shops.",
+    "targets": 22,
+    "issues": []
+  },
+  {
+    "name": "products",
+    "width": 1440,
+    "over": 0,
+    "height": 1791,
+    "head": "Real products from approved shops.",
+    "targets": 22,
+    "issues": []
+  },
+  {
+    "name": "products",
+    "width": 320,
+    "over": 0,
+    "height": 3540,
+    "head": "Real products from approved shops.",
+    "targets": 22
+  },
+  {
+    "name": "products",
+    "width": 768,
+    "over": 0,
+    "height": 2535,
+    "head": "Real products from approved shops.",
+    "targets": 22
+  },
+  {
+    "name": "forbidden",
+    "width": 390,
+    "over": 0,
+    "height": 1833,
+    "head": "This workspace is not open to your account.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "forbidden",
+    "width": 1440,
+    "over": 0,
+    "height": 1122,
+    "head": "This workspace is not open to your account.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "forbidden",
+    "width": 320,
+    "over": 0,
+    "height": 2071,
+    "head": "This workspace is not open to your account.",
+    "targets": 21
+  },
+  {
+    "name": "forbidden",
+    "width": 768,
+    "over": 0,
+    "height": 1360,
+    "head": "This workspace is not open to your account.",
+    "targets": 21
+  },
+  {
+    "name": "onboard",
+    "width": 390,
+    "over": 0,
+    "height": 6264,
+    "head": "Open your shop on Weitrade.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "onboard",
+    "width": 1440,
+    "over": 0,
+    "height": 2771,
+    "head": "Open your shop on Weitrade.",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "onboard",
+    "width": 320,
+    "over": 0,
+    "height": 7373,
+    "head": "Open your shop on Weitrade.",
+    "targets": 21
+  },
+  {
+    "name": "onboard",
+    "width": 768,
+    "over": 0,
+    "height": 4128,
+    "head": "Open your shop on Weitrade.",
+    "targets": 21
+  },
+  {
+    "name": "cart",
+    "width": 390,
+    "over": 0,
+    "height": 2000,
+    "head": "Your cart",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "cart",
+    "width": 1440,
+    "over": 0,
+    "height": 1169,
+    "head": "Your cart",
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "cart",
+    "width": 320,
+    "over": 0,
+    "height": 2164,
+    "head": "Your cart",
+    "targets": 21
+  },
+  {
+    "name": "cart",
+    "width": 768,
+    "over": 0,
+    "height": 1480,
+    "head": "Your cart",
+    "targets": 21
+  },
+  {
+    "name": "checkout",
+    "width": 390,
+    "over": 0,
+    "height": 1642,
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "checkout",
+    "width": 1440,
+    "over": 0,
+    "height": 976,
+    "targets": 21,
+    "issues": []
+  },
+  {
+    "name": "checkout",
+    "width": 320,
+    "over": 0,
+    "height": 1759,
+    "targets": 21
+  },
+  {
+    "name": "checkout",
+    "width": 768,
+    "over": 0,
+    "height": 1238,
+    "targets": 21
+  }
+]

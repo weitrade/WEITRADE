@@ -1,0 +1,66 @@
+{
+  "blocked": 6,
+  "errors": 0,
+  "results": [
+    {
+      "type": "products",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "shop",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "products",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "products",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "products",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "products",
+      "status": 200,
+      "h1": 1,
+      "widths": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+
+Running 6 tests using 3 workers
+
+(node:10312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [desktop-1440] › tests\e2e\preferences.spec.ts:3:1 › dark mode, currency and language persist across navigation (4.4s)
+  ok 2 [tablet-768] › tests\e2e\preferences.spec.ts:3:1 › dark mode, currency and language persist across navigation (4.5s)
+  ok 1 [mobile-390] › tests\e2e\preferences.spec.ts:3:1 › dark mode, currency and language persist across navigation (4.7s)
+  ok 4 [desktop-1440] › tests\e2e\preferences.spec.ts:22:1 › Clerk sign-in changes language and rejects external return destinations (2.6s)
+  ok 5 [tablet-768] › tests\e2e\preferences.spec.ts:22:1 › Clerk sign-in changes language and rejects external return destinations (2.8s)
+  ok 6 [mobile-390] › tests\e2e\preferences.spec.ts:22:1 › Clerk sign-in changes language and rejects external return destinations (3.1s)
+
+  6 passed (9.2s)

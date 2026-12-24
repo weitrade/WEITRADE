@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "shipping",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shipping",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shipping",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "home",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "home",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "home",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "gallery",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "gallery",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "gallery",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "compact",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "compact",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "compact",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "classic",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "classic",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "classic",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

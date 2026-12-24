@@ -1,0 +1,499 @@
+[
+  {
+    "path": "/login",
+    "status": 307,
+    "gated": false,
+    "ok": true,
+    "redirect": "/sign-in"
+  },
+  {
+    "path": "/forgot-password",
+    "status": 307,
+    "gated": false,
+    "ok": true,
+    "redirect": "/sign-in"
+  },
+  {
+    "path": "/reset-password",
+    "status": 307,
+    "gated": false,
+    "ok": true,
+    "redirect": "/sign-in"
+  },
+  {
+    "path": "/register",
+    "status": 307,
+    "gated": false,
+    "ok": true,
+    "redirect": "/sign-up"
+  },
+  {
+    "path": "/verify-email",
+    "status": 307,
+    "gated": false,
+    "ok": true,
+    "redirect": "/sign-in"
+  },
+  {
+    "path": "/categories",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/forbidden",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/products/00000000-0000-4000-8000-000000000001",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/products",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/seller/onboarding",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/search",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/admin/test-section",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/shop/missing-store-automation-test",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/admin/activity",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/administrators",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/audit-logs",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/categories",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/commissions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/customers/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/customers",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/dashboard",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/orders/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/orders",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/products/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/products",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/promotions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/reports",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/roles",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/security-events",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/security",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/sellers/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/sellers",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/shops/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/shops",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/subscriptions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/admin/themes",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/cart",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/checkout",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/test-section",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/dashboard",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/messages/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/messages",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/notifications",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/orders/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/orders/confirmation/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/orders",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/profile",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/security",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/customer/wishlist",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/post-auth",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/sign-in"
+  },
+  {
+    "path": "/seller/test-section",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/analytics",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/commissions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/dashboard",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/messages/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/messages",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/orders/00000000-0000-4000-8000-000000000001",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/orders",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/products/00000000-0000-4000-8000-000000000001/edit",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/products/new",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/products",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/promotions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/settings",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/shops/00000000-0000-4000-8000-000000000001/edit",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/shops/00000000-0000-4000-8000-000000000001/preview",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/shops/new",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/shops",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/seller/subscriptions",
+    "status": 307,
+    "gated": true,
+    "ok": true,
+    "redirect": "/login"
+  },
+  {
+    "path": "/sign-in",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  },
+  {
+    "path": "/sign-up",
+    "status": 200,
+    "gated": false,
+    "ok": true,
+    "redirect": ""
+  }
+]

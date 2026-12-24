@@ -1,0 +1,325 @@
+export const currencies =
+  "RWF USD EUR GBP KES UGX TZS BIF CDF NGN GHS ZAR ETB EGP XOF XAF MAD INR PKR BDT CNY JPY KRW AED SAR KWD CAD AUD NZD BRL MXN CHF SGD HKD SEK NOK DKK PLN TRY IDR PHP MYR THB VND".split(
+    " ",
+  );
+// Use the same labels and ordering on server and browser regardless of ICU version.
+const regionNames: Record<string, string> = {
+  AF: "Afghanistan",
+  AX: "Åland Islands",
+  AL: "Albania",
+  DZ: "Algeria",
+  AS: "American Samoa",
+  AD: "Andorra",
+  AO: "Angola",
+  AI: "Anguilla",
+  AQ: "Antarctica",
+  AG: "Antigua & Barbuda",
+  AR: "Argentina",
+  AM: "Armenia",
+  AW: "Aruba",
+  AU: "Australia",
+  AT: "Austria",
+  AZ: "Azerbaijan",
+  BS: "Bahamas",
+  BH: "Bahrain",
+  BD: "Bangladesh",
+  BB: "Barbados",
+  BY: "Belarus",
+  BE: "Belgium",
+  BZ: "Belize",
+  BJ: "Benin",
+  BM: "Bermuda",
+  BT: "Bhutan",
+  BO: "Bolivia",
+  BA: "Bosnia & Herzegovina",
+  BW: "Botswana",
+  BV: "Bouvet Island",
+  BR: "Brazil",
+  IO: "British Indian Ocean Territory",
+  VG: "British Virgin Islands",
+  BN: "Brunei",
+  BG: "Bulgaria",
+  BF: "Burkina Faso",
+  BI: "Burundi",
+  KH: "Cambodia",
+  CM: "Cameroon",
+  CA: "Canada",
+  CV: "Cape Verde",
+  BQ: "Caribbean Netherlands",
+  KY: "Cayman Islands",
+  CF: "Central African Republic",
+  TD: "Chad",
+  CL: "Chile",
+  CN: "China",
+  CX: "Christmas Island",
+  CC: "Cocos (Keeling) Islands",
+  CO: "Colombia",
+  KM: "Comoros",
+  CG: "Congo - Brazzaville",
+  CD: "Congo - Kinshasa",
+  CK: "Cook Islands",
+  CR: "Costa Rica",
+  CI: "Côte d’Ivoire",
+  HR: "Croatia",
+  CU: "Cuba",
+  CW: "Curaçao",
+  CY: "Cyprus",
+  CZ: "Czechia",
+  DK: "Denmark",
+  DJ: "Djibouti",
+  DM: "Dominica",
+  DO: "Dominican Republic",
+  EC: "Ecuador",
+  EG: "Egypt",
+  SV: "El Salvador",
+  GQ: "Equatorial Guinea",
+  ER: "Eritrea",
+  EE: "Estonia",
+  SZ: "Eswatini",
+  ET: "Ethiopia",
+  FK: "Falkland Islands",
+  FO: "Faroe Islands",
+  FJ: "Fiji",
+  FI: "Finland",
+  FR: "France",
+  GF: "French Guiana",
+  PF: "French Polynesia",
+  TF: "French Southern Territories",
+  GA: "Gabon",
+  GM: "Gambia",
+  GE: "Georgia",
+  DE: "Germany",
+  GH: "Ghana",
+  GI: "Gibraltar",
+  GR: "Greece",
+  GL: "Greenland",
+  GD: "Grenada",
+  GP: "Guadeloupe",
+  GU: "Guam",
+  GT: "Guatemala",
+  GG: "Guernsey",
+  GN: "Guinea",
+  GW: "Guinea-Bissau",
+  GY: "Guyana",
+  HT: "Haiti",
+  HM: "Heard & McDonald Islands",
+  HN: "Honduras",
+  HK: "Hong Kong SAR China",
+  HU: "Hungary",
+  IS: "Iceland",
+  IN: "India",
+  ID: "Indonesia",
+  IR: "Iran",
+  IQ: "Iraq",
+  IE: "Ireland",
+  IM: "Isle of Man",
+  IL: "Israel",
+  IT: "Italy",
+  JM: "Jamaica",
+  JP: "Japan",
+  JE: "Jersey",
+  JO: "Jordan",
+  KZ: "Kazakhstan",
+  KE: "Kenya",
+  KI: "Kiribati",
+  KW: "Kuwait",
+  KG: "Kyrgyzstan",
+  LA: "Laos",
+  LV: "Latvia",
+  LB: "Lebanon",
+  LS: "Lesotho",
+  LR: "Liberia",
+  LY: "Libya",
+  LI: "Liechtenstein",
+  LT: "Lithuania",
+  LU: "Luxembourg",
+  MO: "Macao SAR China",
+  MG: "Madagascar",
+  MW: "Malawi",
+  MY: "Malaysia",
+  MV: "Maldives",
+  ML: "Mali",
+  MT: "Malta",
+  MH: "Marshall Islands",
+  MQ: "Martinique",
+  MR: "Mauritania",
+  MU: "Mauritius",
+  YT: "Mayotte",
+  MX: "Mexico",
+  FM: "Micronesia",
+  MD: "Moldova",
+  MC: "Monaco",
+  MN: "Mongolia",
+  ME: "Montenegro",
+  MS: "Montserrat",
+  MA: "Morocco",
+  MZ: "Mozambique",
+  MM: "Myanmar (Burma)",
+  NA: "Namibia",
+  NR: "Nauru",
+  NP: "Nepal",
+  NL: "Netherlands",
+  NC: "New Caledonia",
+  NZ: "New Zealand",
+  NI: "Nicaragua",
+  NE: "Niger",
+  NG: "Nigeria",
+  NU: "Niue",
+  NF: "Norfolk Island",
+  KP: "North Korea",
+  MK: "North Macedonia",
+  MP: "Northern Mariana Islands",
+  NO: "Norway",
+  OM: "Oman",
+  PK: "Pakistan",
+  PW: "Palau",
+  PS: "Palestinian Territories",
+  PA: "Panama",
+  PG: "Papua New Guinea",
+  PY: "Paraguay",
+  PE: "Peru",
+  PH: "Philippines",
+  PN: "Pitcairn Islands",
+  PL: "Poland",
+  PT: "Portugal",
+  PR: "Puerto Rico",
+  QA: "Qatar",
+  RE: "Réunion",
+  RO: "Romania",
+  RU: "Russia",
+  RW: "Rwanda",
+  WS: "Samoa",
+  SM: "San Marino",
+  ST: "São Tomé & Príncipe",
+  SA: "Saudi Arabia",
+  SN: "Senegal",
+  RS: "Serbia",
+  SC: "Seychelles",
+  SL: "Sierra Leone",
+  SG: "Singapore",
+  SX: "Sint Maarten",
+  SK: "Slovakia",
+  SI: "Slovenia",
+  SB: "Solomon Islands",
+  SO: "Somalia",
+  ZA: "South Africa",
+  GS: "South Georgia & South Sandwich Islands",
+  KR: "South Korea",
+  SS: "South Sudan",
+  ES: "Spain",
+  LK: "Sri Lanka",
+  BL: "St. Barthélemy",
+  SH: "St. Helena",
+  KN: "St. Kitts & Nevis",
+  LC: "St. Lucia",
+  MF: "St. Martin",
+  PM: "St. Pierre & Miquelon",
+  VC: "St. Vincent & Grenadines",
+  SD: "Sudan",
+  SR: "Suriname",
+  SJ: "Svalbard & Jan Mayen",
+  SE: "Sweden",
+  CH: "Switzerland",
+  SY: "Syria",
+  TW: "Taiwan",
+  TJ: "Tajikistan",
+  TZ: "Tanzania",
+  TH: "Thailand",
+  TL: "Timor-Leste",
+  TG: "Togo",
+  TK: "Tokelau",
+  TO: "Tonga",
+  TT: "Trinidad & Tobago",
+  TN: "Tunisia",
+  TR: "Türkiye",
+  TM: "Turkmenistan",
+  TC: "Turks & Caicos Islands",
+  TV: "Tuvalu",
+  UM: "U.S. Outlying Islands",
+  VI: "U.S. Virgin Islands",
+  UG: "Uganda",
+  UA: "Ukraine",
+  AE: "United Arab Emirates",
+  GB: "United Kingdom",
+  US: "United States",
+  UY: "Uruguay",
+  UZ: "Uzbekistan",
+  VU: "Vanuatu",
+  VA: "Vatican City",
+  VE: "Venezuela",
+  VN: "Vietnam",
+  WF: "Wallis & Futuna",
+  EH: "Western Sahara",
+  YE: "Yemen",
+  ZM: "Zambia",
+  ZW: "Zimbabwe",
+};
+export const countries = Object.keys(regionNames);
+export function countryName(code: string) {
+  return Object.hasOwn(regionNames, code) ? regionNames[code] : code;
+}
+export const regions = countries.map((code) => ({
+  code,
+  name: countryName(code),
+}));
+export function precision(code: string) {
+  if (!currencies.includes(code)) throw Error("Unknown currency");
+  return code === "KWD"
+    ? 3
+    : ["RWF", "UGX", "BIF", "XOF", "XAF", "JPY", "KRW", "VND"].includes(code)
+      ? 0
+      : 2;
+}
+export function minor(raw: string, code: string) {
+  const digits = precision(code);
+  if (!/^\d+(?:\.\d+)?$/.test(raw.trim())) return null;
+  const [whole, frac = ""] = raw.trim().split(".");
+  if (frac.length > digits) return null;
+  const value = Number(whole + frac.padEnd(digits, "0"));
+  return Number.isSafeInteger(value) ? value : null;
+}
+export function major(value: number, code: string) {
+  const digits = precision(code);
+  return (value / 10 ** digits).toFixed(digits);
+}
+export function money(value: number, code = "RWF") {
+  const digits = precision(code);
+  return (
+    code +
+    " " +
+    (value / 10 ** digits).toLocaleString("en-US", {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
+  );
+}
+export function totals<T extends { currency?: string }>(
+  items: T[],
+  amount: (row: T) => number,
+) {
+  const sums = new Map<string, number>();
+  for (const row of items) {
+    const key = row.currency ?? "RWF";
+    sums.set(key, (sums.get(key) ?? 0) + amount(row));
+  }
+  return (
+    Array.from(sums, ([code, value]) => money(value, code)).join(" · ") || "—"
+  );
+}
+
+export function convertedMinor(
+  rows: { currency: string; value: number }[],
+  target: string,
+  rates: Record<string, number>,
+) {
+  const valid = (rate: number) => Number.isFinite(rate) && rate > 0;
+  if (!valid(rates[target]) || rows.some((row) => !valid(rates[row.currency])))
+    return null;
+  const sum = rows.reduce(
+    (total, row) =>
+      total + row.value / 10 ** precision(row.currency) / rates[row.currency],
+    0,
+  );
+  const result = Math.round(sum * rates[target] * 10 ** precision(target));
+  return Number.isSafeInteger(result) ? result : null;
+}

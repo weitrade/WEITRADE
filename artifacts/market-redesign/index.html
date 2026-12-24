@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weitrade • Responsive review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#113c30;font:16px/1.55 system-ui}
+header{background:#103f32;color:white;padding:32px max(5%,calc((100% - 1150px)/2))}
+h1{font:normal clamp(30px,4vw,58px)/1.1 Georgia;margin:10px 0}
+header strong{color:#f0d78c;letter-spacing:.12em;font-size:13px}
+main{max-width:1500px;margin:auto;padding:18px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+button{min-height:44px;padding:8px 14px;cursor:pointer;border:1px solid #bcd5c6;border-radius:12px;font:inherit;background:white;color:#103f32}
+button[aria-pressed=true]{background:#103f32;color:white}
+img{width:100%;display:block;margin:24px auto;border-radius:16px;box-shadow:0 4px 25px #092d251a}
+p{max-width:760px;margin-bottom:0}#status{text-align:center;margin:18px auto}
+</style>
+<header><strong>WEITRADE / RESPONSIVE REVIEW</strong><h1>Rwanda’s shops. <em>One digital mall.</em></h1>
+<p>Chrome screenshots of the local preview with WebGL enabled. The preview banner and unavailable inventory reflect the disconnected database. Open the image at its original size to inspect details.</p></header>
+<main><nav aria-label="Screen widths"></nav>
+<p id="status" role="status"></p>
+<a id="full" href="preview390.png"><img alt="Weitrade homepage at 390 pixels" src="preview390.png" style="max-width:390px"></a>
+</main>
+<script>
+const nav=document.querySelector('nav'),full=document.querySelector('#full'),image=document.querySelector('img')
+for(const width of [320,390,768,1024,1440]){
+  const button=document.createElement('button')
+  button.textContent=width+' px'
+  button.onclick=()=>{
+    for(const other of nav.children)other.setAttribute('aria-pressed',String(other===button))
+    full.href=image.src='preview'+width+'.png'
+    image.style.maxWidth=width+'px'
+    image.alt='Weitrade homepage at '+width+' pixels'
+    document.querySelector('#status').textContent='Captured at '+width+' × 844 CSS pixels • Full page'
+  }
+  nav.append(button)
+}
+nav.children[1].click()
+</script>
+</html>

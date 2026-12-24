@@ -1,0 +1,424 @@
+import {
+  ChevronRight,
+  Clock,
+  Globe,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Package,
+  Phone,
+  Store,
+} from "lucide-react";
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+import { getCategoryDefinition } from "@/config/marketplace";
+import { getBrandPalette } from "@/config/shop-theme";
+import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { buttonStyles, ButtonLink } from "@/components/ui/button";
+import { Card, CardBody } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { cn } from "@/lib/utils";
+import type { BrandColor, ShopStatus } from "@/types/domain";
+import { PUBLIC_SHOP_STATUSES } from "@/types/domain";
+import { ShopStatusBadge } from "@/components/shared/status-badge";
+
+/**
+ * Fields shared by the public storefront record and the seller's managed shop
+ * record. No invented products, prices, ratings or reviews are ever rendered.
+ */
+export interface StorefrontShop {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  category: string | null;
+  brandColor: BrandColor;
+  openingHours: string | null;
+  logoUrl: string | null;
+  coverImageUrl: string | null;
+  status?: ShopStatus;
+  addressLine: string | null;
+  city: string | null;
+  district: string | null;
+  country: string;
+  contactEmail: string | null;
+  contactPhone: string | null;
+  contactWhatsapp: string | null;
+  websiteUrl: string | null;
+}
+
+interface StorefrontViewProps {
+  shop: StorefrontShop;
+  /**
+   * `public` is the live /shop/[slug] page. `preview` embeds the same storefront
+   * inside the seller workspace before or after moderation.
+   */
+  mode: "public" | "preview";
+}
+
+export function StorefrontView({ shop, mode }: StorefrontViewProps) {
+  const palette = getBrandPalette(shop.brandColor);
+  const category = getCategoryDefinition(shop.category);
+  const isPublicMode = mode === "public";
+
+  const themeVars = {
+    "--shop-primary": palette.primary,
+    "--shop-deep": palette.deep,
+    "--shop-soft": palette.soft,
+    "--shop-on-soft": palette.onSoft,
+    "--shop-border": palette.border,
+  } as CSSProperties;
+
+  const location =
+    [shop.addressLine, shop.district, shop.city, shop.country]
+      .filter(Boolean)
+      .join(", ") || "Location not shared yet";
+  const placeLine = [shop.district, shop.city].filter(Boolean).join(", ") || shop.country;
+
+  const phoneHref = shop.contactPhone
+    ? `tel:${shop.contactPhone.replace(/[^\d+]/g, "")}`
+    : null;
+  const whatsappDigits = shop.contactWhatsapp?.replace(/\D/g, "") ?? "";
+  const whatsappHref =
+    whatsappDigits.length >= 8 ? `https://wa.me/${whatsappDigits}` : null;
+  const hasContact = Boolean(
+    shop.contactEmail || phoneHref || whatsappHref || shop.websiteUrl,
+  );
+
+  const contactLinkClass = cn(
+    buttonStyles({ variant: "secondary", size: "sm" }),
+    "w-full justify-start border-[var(--shop-border)] bg-surface text-[var(--shop-deep)] hover:border-[var(--shop-primary)] hover:bg-[var(--shop-soft)]",
+  );
+
+  const status = shop.status;
+  const isLivePublic = status ? PUBLIC_SHOP_STATUSES.includes(status) : true;
+
+  return (
+    <div style={themeVars} className="text-ink">
+      {isPublicMode ? (
+        <div className="container-page pt-5">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-muted"
+          >
+            <Link
+              href="/"
+              className="rounded font-medium transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+            >
+              Home
+            </Link>
+            <ChevronRight aria-hidden="true" className="size-3.5" />
+            <Link
+              href="/search"
+              className="rounded font-medium transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+            >
+              Shops
+            </Link>
+            <ChevronRight aria-hidden="true" className="size-3.5" />
+            <span className="truncate font-medium text-ink-soft">{shop.name}</span>
+          </nav>
+        </div>
+      ) : null}
+
+      <section
+        className="border-b border-line"
+        style={{
+          background: `linear-gradient(160deg, ${palette.soft} 0%, var(--color-canvas) 78%)`,
+        }}
+      >
+        <div className={cn(isPublicMode && "container-page", "pb-8 pt-5 sm:pb-10")}>
+          <div
+            className="relative h-44 overflow-hidden rounded-panel border sm:h-60 lg:h-72"
+            style={{ borderColor: palette.border, backgroundColor: palette.soft }}
+          >
+            {shop.coverImageUrl ? (
+              <Image
+                src={shop.coverImageUrl}
+                alt={`${shop.name} cover`}
+                fill
+                priority={isPublicMode}
+                unoptimized
+                sizes="(min-width: 1280px) 75rem, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <>
+                <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-40" />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-16 -top-24 size-72 rounded-full border"
+                  style={{ borderColor: palette.border }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-6 -top-12 size-48 rounded-full border opacity-70"
+                  style={{ borderColor: palette.primary }}
+                />
+                <div
+                  className="absolute inset-0 flex items-center justify-center"
+                  style={{ color: palette.primary }}
+                >
+                  <Store aria-hidden="true" className="size-14 opacity-60 sm:size-16" />
+                </div>
+              </>
+            )}
+            <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+              {isPublicMode && category ? (
+                <Badge
+                  variant="outline"
+                  className="border-transparent bg-surface/90 backdrop-blur"
+                  style={{ color: palette.deep }}
+                >
+                  {category.name}
+                </Badge>
+              ) : null}
+              {!isPublicMode ? <Badge variant="dark">Storefront preview</Badge> : null}
+            </div>
+          </div>
+
+          <div className="relative -mt-12 px-2 sm:-mt-14 sm:px-6">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+              {shop.logoUrl ? (
+                <Image
+                  src={shop.logoUrl}
+                  alt={`${shop.name} logo`}
+                  width={112}
+                  height={112}
+                  unoptimized
+                  className="size-24 rounded-3xl border-4 border-canvas bg-surface object-cover shadow-soft sm:size-28"
+                />
+              ) : (
+                <span
+                  className="flex size-24 items-center justify-center rounded-3xl border-4 border-canvas font-display text-3xl font-extrabold text-white shadow-soft sm:size-28"
+                  style={{ backgroundColor: palette.primary }}
+                >
+                  {shop.name.slice(0, 2).toUpperCase()}
+                </span>
+              )}
+
+              <div className="min-w-0 flex-1 pb-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  {status ? <ShopStatusBadge status={status} /> : null}
+                  {category ? (
+                    <span
+                      className="inline-flex items-center rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.08em]"
+                      style={{
+                        borderColor: palette.border,
+                        backgroundColor: palette.soft,
+                        color: palette.onSoft,
+                      }}
+                    >
+                      {category.name}
+                    </span>
+                  ) : null}
+                </div>
+                <h1 className="mt-2 font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-ink sm:text-4xl">
+                  {shop.name}
+                </h1>
+                <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
+                  <MapPin
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                    style={{ color: palette.primary }}
+                  />
+                  <span>{placeLine}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={cn(
+          isPublicMode && "container-page",
+          "grid gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10",
+        )}
+      >
+        <div className="min-w-0 space-y-10">
+          <div>
+            <p
+              className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
+              style={{ color: palette.primary }}
+            >
+              Shop story
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
+              About this shop
+            </h2>
+            <p className="mt-3 max-w-3xl whitespace-pre-line text-[0.9375rem] leading-relaxed text-ink-soft">
+              {shop.description ||
+                "This shop has not added a description yet. Check back soon to learn more about what they sell."}
+            </p>
+          </div>
+
+          <div>
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p
+                  className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"
+                  style={{ color: palette.primary }}
+                >
+                  {category ? category.name : "Catalogue"}
+                </p>
+                <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
+                  Products from {shop.name}
+                </h2>
+              </div>
+              <Badge variant="outline">Phase 3</Badge>
+            </div>
+
+            <EmptyState
+              icon={Package}
+              eyebrow="Product listings are not live yet"
+              title="No products to show yet"
+              description={
+                isPublicMode
+                  ? "This storefront is live, but product catalogues are built in Phase 3. Once sellers can add real products, they will appear here. We do not fill this space with sample stock."
+                  : "Product catalogues arrive in Phase 3. This preview shows only the real storefront details saved for this shop — no sample products, prices or reviews."
+              }
+              action={
+                isPublicMode ? (
+                  <ButtonLink href="/" variant="secondary">
+                    Explore other shops
+                  </ButtonLink>
+                ) : (
+                  <ButtonLink
+                    href={`/seller/shops/${shop.id}/edit`}
+                    variant="secondary"
+                  >
+                    Back to shop editor
+                  </ButtonLink>
+                )
+              }
+            />
+          </div>
+        </div>
+
+        <aside className="space-y-5">
+          <Card>
+            <CardBody>
+              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink">
+                Shop details
+              </h2>
+
+              <div className="mt-5 flex items-start gap-3">
+                <span
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset"
+                  style={{
+                    backgroundColor: palette.soft,
+                    color: palette.primary,
+                    borderColor: palette.border,
+                  }}
+                >
+                  <MapPin aria-hidden="true" className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+                    Location
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{location}</p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-start gap-3">
+                <span
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset"
+                  style={{
+                    backgroundColor: palette.soft,
+                    color: palette.primary,
+                    borderColor: palette.border,
+                  }}
+                >
+                  <Clock aria-hidden="true" className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+                    Opening hours
+                  </p>
+                  <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">
+                    {shop.openingHours || "Opening hours not shared yet."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-line pt-5">
+                <h3 className="font-display text-base font-bold tracking-[-0.015em] text-ink">
+                  Contact the shop
+                </h3>
+
+                {hasContact ? (
+                  <div className="mt-3 space-y-2">
+                    {shop.contactEmail ? (
+                      <a href={`mailto:${shop.contactEmail}`} className={contactLinkClass}>
+                        <Mail aria-hidden="true" className="size-4 shrink-0" />
+                        <span className="truncate">Email the shop</span>
+                      </a>
+                    ) : null}
+
+                    {phoneHref && shop.contactPhone ? (
+                      <a href={phoneHref} className={contactLinkClass}>
+                        <Phone aria-hidden="true" className="size-4 shrink-0" />
+                        <span className="truncate">{shop.contactPhone}</span>
+                      </a>
+                    ) : null}
+
+                    {whatsappHref && shop.contactWhatsapp ? (
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={contactLinkClass}
+                      >
+                        <MessageSquare aria-hidden="true" className="size-4 shrink-0" />
+                        <span className="truncate">WhatsApp the shop</span>
+                      </a>
+                    ) : null}
+
+                    {shop.websiteUrl ? (
+                      <a
+                        href={shop.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={contactLinkClass}
+                      >
+                        <Globe aria-hidden="true" className="size-4 shrink-0" />
+                        <span className="truncate">Visit website</span>
+                      </a>
+                    ) : null}
+                  </div>
+                ) : (
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    This shop has not shared contact details yet.
+                  </p>
+                )}
+              </div>
+            </CardBody>
+          </Card>
+
+          {isPublicMode ? (
+            <Alert variant="info" title="Approved storefront">
+              Weitrade administrators review a shop before it can appear here. Only
+              approved and active shops are visible to the public.
+            </Alert>
+          ) : (
+            <Alert
+              variant={isLivePublic ? "success" : "info"}
+              title={isLivePublic ? "Live on the public marketplace" : "Private preview"}
+            >
+              {isLivePublic
+                ? "Customers can find this shop at its public address."
+                : "Only you, your shop team and administrators can see this shop until it is approved and activated."}
+              <span className="mt-1.5 block break-all text-xs">
+                Public address: /shop/{shop.slug}
+              </span>
+            </Alert>
+          )}
+        </aside>
+      </section>
+    </div>
+  );
+}

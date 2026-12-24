@@ -1,0 +1,209 @@
+[
+  {
+    "mode": "checkout",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "confirm",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "confirm",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "confirm",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "studio",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "studio",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "studio",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 320,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".bg-amber-300"
+      ]
+    ]
+  },
+  {
+    "mode": "seller",
+    "width": 390,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".bg-amber-300"
+      ]
+    ]
+  },
+  {
+    "mode": "seller",
+    "width": 1440,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".text-blue-950,.bg-amber-300"
+      ]
+    ]
+  },
+  {
+    "mode": "home",
+    "width": 320,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".bg-gold-300,.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "home",
+    "width": 390,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".bg-gold-300,.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "home",
+    "width": 1440,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        ".bg-gold-300,.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "search",
+    "width": 320,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        "select[name=\"country\"],select[name=\"currency\"],select[name=\"category\"],select[name=\"sort\"],.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "search",
+    "width": 390,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        "select[name=\"country\"],select[name=\"currency\"],select[name=\"category\"],select[name=\"sort\"],.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "search",
+    "width": 1440,
+    "over": 0,
+    "issues": [
+      [
+        "color-contrast",
+        "select[name=\"country\"],select[name=\"currency\"],select[name=\"category\"],select[name=\"sort\"],.underline-offset-4.py-1[href$=\"search\"],.underline-offset-4.py-1[href$=\"products\"],.underline-offset-4.py-1[href$=\"categories\"],a[href$=\"/#featured-shops\"],.underline-offset-4.py-1[href$=\"onboarding\"],li:nth-child(2) > .underline-offset-4.py-1[href$=\"dashboard\"],a[href$=\"subscriptions\"],a[href$=\"promotions\"],.underline-offset-4.py-1[href$=\"login\"],a[href$=\"register\"],li:nth-child(3) > .underline-offset-4.py-1[href$=\"dashboard\"],.underline-offset-4.py-1[href$=\"wishlist\"],summary"
+      ]
+    ]
+  },
+  {
+    "mode": "products",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

@@ -1,0 +1,2075 @@
+[
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "actor_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "action",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "entity_type",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "entity_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "metadata",
+        "d": "'{}'::jsonb",
+        "n": "NO",
+        "t": "jsonb"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "correlation_id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "reason",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "previous_state",
+        "d": null,
+        "n": "YES",
+        "t": "jsonb"
+      },
+      {
+        "c": "new_state",
+        "d": null,
+        "n": "YES",
+        "t": "jsonb"
+      }
+    ],
+    "table_name": "audit_logs"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "cart_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "quantity",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "selected",
+        "d": "true",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "cart_items"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "carts"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "seller_user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "order_reference",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "order_item_reference",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "sale_amount_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "commission_rate_basis_points",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "commission_amount_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "status",
+        "d": "'calculated'::commission_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "calculated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "finalized_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "reversed_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "reversal_reason",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "product_category",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "commission_rule_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      }
+    ],
+    "table_name": "commission_records"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "scope",
+        "d": "'global'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "category",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "rate_basis_points",
+        "d": "500",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "min_sale_rwf",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "max_sale_rwf",
+        "d": null,
+        "n": "YES",
+        "t": "integer"
+      },
+      {
+        "c": "min_commission_rwf",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "is_active",
+        "d": "true",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "effective_from",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "effective_to",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "commission_rules"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_number",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "fulfilment_reference",
+        "d": "('WF-'::text || upper(substr(replace((gen_random_uuid())::text, '-'::text, ''::text), 1, 12)))",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "status",
+        "d": "'pending'::order_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "subtotal_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "total_quantity",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "cancellation_reason",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "cancelled_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "cancelled_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "status_changed_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "order_fulfilments"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "fulfilment_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "product_name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "product_sku",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "unit_price_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "quantity",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "line_total_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "order_items"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "fulfilment_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "from_status",
+        "d": null,
+        "n": "YES",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "to_status",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "actor_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "actor_role",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "note",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "order_status_history"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_number",
+        "d": "((('WT-'::text || to_char((now() AT TIME ZONE 'UTC'::text), 'YYYYMMDD'::text)) || '-'::text) || lpad((nextval('order_number_seq'::regclass))::text, 6, '0'::text))",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "customer_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "status",
+        "d": "'pending'::order_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "payment_status",
+        "d": "'unpaid'::payment_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "currency",
+        "d": "'RWF'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "subtotal_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "delivery_fee_rwf",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "total_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "contact_name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "contact_email",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "contact_phone",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "delivery_district",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "delivery_sector",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "delivery_address",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "delivery_notes",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "idempotency_key",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "placed_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "cancelled_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "orders"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "order_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "customer_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "provider",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "merchant_reference",
+        "d": "('WT-PAY-'::text || upper(substr(replace((gen_random_uuid())::text, '-'::text, ''::text), 1, 16)))",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "provider_reference",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "idempotency_key",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "amount_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "currency",
+        "d": "'RWF'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "status",
+        "d": "'initiated'::payment_transaction_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "metadata",
+        "d": "'{}'::jsonb",
+        "n": "NO",
+        "t": "jsonb"
+      },
+      {
+        "c": "completed_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "payment_transactions"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "uploaded_by",
+        "d": "auth.uid()",
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "object_path",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "alt_text",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "position",
+        "d": "0",
+        "n": "NO",
+        "t": "smallint"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "product_images"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "code",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "max_products",
+        "d": "25",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "max_images_per_product",
+        "d": "8",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "price_rwf",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "is_active",
+        "d": "true",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "product_upload_packages"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "created_by",
+        "d": "auth.uid()",
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "category",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "price_rwf",
+        "d": null,
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "stock_quantity",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "sku",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "status",
+        "d": "'draft'::product_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "published_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "archived_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "suspended_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "suspended_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "suspended_from_status",
+        "d": null,
+        "n": "YES",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "suspension_reason",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "products"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "email",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "full_name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "phone",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "avatar_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "bio",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "profiles"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "event_type",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "visitor_hash",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "metadata",
+        "d": "'{}'::jsonb",
+        "n": "NO",
+        "t": "jsonb"
+      },
+      {
+        "c": "occurred_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "seller_analytics_events"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "seller_profile_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "package_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "status",
+        "d": "'pending'::subscription_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "granted_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "expires_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "granted_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "seller_product_quotas"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "business_name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "business_email",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "business_phone",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "business_address",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "seller_status",
+        "d": "'draft'::seller_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "reviewed_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "reviewed_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "owner_full_name",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "business_category",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "business_description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "district",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "city",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "country",
+        "d": "'RW'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "latitude",
+        "d": null,
+        "n": "YES",
+        "t": "double precision"
+      },
+      {
+        "c": "longitude",
+        "d": null,
+        "n": "YES",
+        "t": "double precision"
+      },
+      {
+        "c": "website_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "profile_image_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "business_type",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "registration_info",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "operating_status",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "province",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "sector",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "address_description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_name",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_slug",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_logo_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_cover_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_brand_color",
+        "d": "'forest'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "shop_contact_email",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_contact_phone",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "shop_opening_hours",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "terms_accepted_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "submitted_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "current_step",
+        "d": "1",
+        "n": "NO",
+        "t": "smallint"
+      }
+    ],
+    "table_name": "seller_profiles"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "seller_profile_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "status",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "note",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "seller_review_notes"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "seller_profile_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "plan_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "status",
+        "d": "'pending'::subscription_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "started_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "ends_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "cancelled_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "cancellation_reason",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "seller_subscriptions"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "member_role",
+        "d": "'staff'::shop_member_role",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "shop_members"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "status",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "note",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "shop_review_notes"
+  },
+  {
+    "cols": [
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "theme_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "customized_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "shop_storefront_themes"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "owner_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "slug",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "logo_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "cover_image_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "status",
+        "d": "'draft'::shop_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "address_line",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "city",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "district",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "country",
+        "d": "'RW'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "latitude",
+        "d": null,
+        "n": "YES",
+        "t": "double precision"
+      },
+      {
+        "c": "longitude",
+        "d": null,
+        "n": "YES",
+        "t": "double precision"
+      },
+      {
+        "c": "contact_email",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "contact_phone",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "contact_whatsapp",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "website_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "category",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "brand_color",
+        "d": "'forest'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "opening_hours",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "submitted_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "reviewed_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "shops"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "shop_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "product_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "seller_user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "placement",
+        "d": "'search'::text",
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "status",
+        "d": "'draft'::sponsored_listing_status",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "priority",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "starts_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "ends_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "review_note",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "reviewed_by",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "reviewed_at",
+        "d": null,
+        "n": "YES",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "sponsored_listings"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "code",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "tier",
+        "d": "'standard'::theme_tier",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "css_variables",
+        "d": "'{}'::jsonb",
+        "n": "NO",
+        "t": "jsonb"
+      },
+      {
+        "c": "preview_image_url",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "is_active",
+        "d": "true",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "storefront_themes"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "code",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "name",
+        "d": null,
+        "n": "NO",
+        "t": "text"
+      },
+      {
+        "c": "description",
+        "d": null,
+        "n": "YES",
+        "t": "text"
+      },
+      {
+        "c": "price_rwf",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "billing_period",
+        "d": "'monthly'::billing_period",
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "product_upload_package_id",
+        "d": null,
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "product_upload_limit",
+        "d": "25",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "sponsored_listing_quota",
+        "d": "0",
+        "n": "NO",
+        "t": "integer"
+      },
+      {
+        "c": "premium_themes_included",
+        "d": "false",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "is_active",
+        "d": "true",
+        "n": "NO",
+        "t": "boolean"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "subscription_plans"
+  },
+  {
+    "cols": [
+      {
+        "c": "id",
+        "d": "gen_random_uuid()",
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "user_id",
+        "d": null,
+        "n": "NO",
+        "t": "uuid"
+      },
+      {
+        "c": "role",
+        "d": null,
+        "n": "NO",
+        "t": "USER-DEFINED"
+      },
+      {
+        "c": "granted_by",
+        "d": "auth.uid()",
+        "n": "YES",
+        "t": "uuid"
+      },
+      {
+        "c": "created_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      },
+      {
+        "c": "updated_at",
+        "d": "now()",
+        "n": "NO",
+        "t": "timestamp with time zone"
+      }
+    ],
+    "table_name": "user_roles"
+  }
+]

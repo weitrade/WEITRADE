@@ -1,0 +1,76 @@
+
+> weitrade@0.1.0 prebuild
+> node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-env.mjs --production
+
+[env-guard] Public Supabase configuration is valid (key type: publishable).
+
+> weitrade@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+- Environments: .env.local
+⚠ Warning: Next.js ignored pnpm-lock.yaml in C:\Users\user because it would include your home directory (C:\Users\user).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 186ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.1s
+  Running TypeScript ...
+  Finished TypeScript in 6.9s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/50) ...
+  Generating static pages using 15 workers (12/50) 
+  Generating static pages using 15 workers (24/50) 
+  Generating static pages using 15 workers (37/50) 
+✓ Generating static pages using 15 workers (50/50) in 932ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin/[section]
+├ ƒ /admin/activity
+├ ƒ /admin/administrators
+├ ƒ /admin/audit-logs
+├ ƒ /admin/categories
+├ ƒ /admin/dashboard
+├ ƒ /admin/roles
+├ ƒ /admin/security
+├ ƒ /admin/security-events
+├ ƒ /admin/sellers
+├ ƒ /admin/sellers/[id]
+├ ƒ /admin/shops
+├ ƒ /admin/shops/[id]
+├ ƒ /admin/themes
+├ ƒ /auth/callback
+├ ƒ /categories
+├ ƒ /customer/[section]
+├ ƒ /customer/dashboard
+├ ƒ /customer/profile
+├ ƒ /customer/security
+├ ƒ /forbidden
+├ ○ /forgot-password
+├ ƒ /login
+├ ƒ /register
+├ ƒ /reset-password
+├ ƒ /search
+├ ƒ /seller/[section]
+├ ƒ /seller/dashboard
+├ ƒ /seller/onboarding
+├ ƒ /seller/settings
+├ ƒ /seller/shops
+├ ƒ /seller/shops/[id]/edit
+├ ƒ /seller/shops/[id]/preview
+├ ƒ /seller/shops/new
+├ ƒ /shop/[slug]
+└ ƒ /verify-email
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

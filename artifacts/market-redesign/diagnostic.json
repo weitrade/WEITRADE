@@ -1,0 +1,100 @@
+[
+  {
+    "name": "home",
+    "width": 390,
+    "over": 0,
+    "department": 1242.0625,
+    "height": 3294,
+    "head": "Rwanda’s shops.\nOne digital mall.",
+    "targets": 0
+  },
+  {
+    "name": "home",
+    "width": 320,
+    "over": 0,
+    "department": 606.8125,
+    "height": 2512,
+    "head": "Rwanda’s shops.\nOne digital mall.",
+    "targets": 0
+  },
+  {
+    "name": "categories",
+    "width": 390,
+    "over": 0,
+    "height": 3134,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 1
+  },
+  {
+    "name": "categories",
+    "width": 320,
+    "over": 0,
+    "height": 3443,
+    "head": "Everything you need, neatly arranged.",
+    "targets": 0
+  },
+  {
+    "name": "search",
+    "width": 390,
+    "over": 0,
+    "height": 2646,
+    "head": "Find it across every shop.",
+    "targets": 1
+  },
+  {
+    "name": "search",
+    "width": 320,
+    "over": 0,
+    "height": 2769,
+    "head": "Find it across every shop.",
+    "targets": 1
+  },
+  {
+    "name": "products",
+    "width": 390,
+    "over": 0,
+    "height": 2529,
+    "head": "Real products from approved shops.",
+    "targets": 1
+  },
+  {
+    "name": "products",
+    "width": 320,
+    "over": 0,
+    "height": 2672,
+    "head": "Real products from approved shops.",
+    "targets": 1
+  },
+  {
+    "name": "forbidden",
+    "width": 390,
+    "over": 0,
+    "height": 1249,
+    "head": "This workspace is not open to your account.",
+    "targets": 0
+  },
+  {
+    "name": "forbidden",
+    "width": 320,
+    "over": 0,
+    "height": 1301,
+    "head": "This workspace is not open to your account.",
+    "targets": 0
+  },
+  {
+    "name": "onboard",
+    "width": 390,
+    "over": 0,
+    "height": 5096,
+    "head": "Open your shop on Weitrade.",
+    "targets": 0
+  },
+  {
+    "name": "onboard",
+    "width": 320,
+    "over": 0,
+    "height": 5622,
+    "head": "Open your shop on Weitrade.",
+    "targets": 0
+  }
+]

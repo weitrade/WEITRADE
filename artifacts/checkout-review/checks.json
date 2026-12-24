@@ -1,0 +1,152 @@
+[
+  {
+    "mode": "cart",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "empty",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "empty",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "empty",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "empty",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "empty",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "error",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "error",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "error",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "error",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "error",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "stock",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "stock",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "stock",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "stock",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "stock",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

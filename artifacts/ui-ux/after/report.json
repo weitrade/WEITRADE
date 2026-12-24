@@ -1,0 +1,194 @@
+[
+  {
+    "size": "desktop",
+    "name": "home",
+    "route": "/",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/"
+  },
+  {
+    "size": "desktop",
+    "name": "categories",
+    "route": "/categories",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/categories"
+  },
+  {
+    "size": "desktop",
+    "name": "search",
+    "route": "/search",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/search"
+  },
+  {
+    "size": "desktop",
+    "name": "products",
+    "route": "/products",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/products"
+  },
+  {
+    "size": "desktop",
+    "name": "login",
+    "route": "/login",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/login"
+  },
+  {
+    "size": "desktop",
+    "name": "register",
+    "route": "/register",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/register"
+  },
+  {
+    "size": "desktop",
+    "name": "cart",
+    "route": "/cart",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/login?next=%2Fcart"
+  },
+  {
+    "size": "desktop",
+    "name": "shop-missing",
+    "route": "/shop/does-not-exist",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "url": "/shop/does-not-exist"
+  },
+  {
+    "size": "tablet",
+    "name": "home",
+    "route": "/",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/"
+  },
+  {
+    "size": "tablet",
+    "name": "categories",
+    "route": "/categories",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/categories"
+  },
+  {
+    "size": "tablet",
+    "name": "search",
+    "route": "/search",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/search"
+  },
+  {
+    "size": "tablet",
+    "name": "products",
+    "route": "/products",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/products"
+  },
+  {
+    "size": "tablet",
+    "name": "login",
+    "route": "/login",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/login"
+  },
+  {
+    "size": "tablet",
+    "name": "register",
+    "route": "/register",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/register"
+  },
+  {
+    "size": "tablet",
+    "name": "cart",
+    "route": "/cart",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/login?next=%2Fcart"
+  },
+  {
+    "size": "tablet",
+    "name": "shop-missing",
+    "route": "/shop/does-not-exist",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "url": "/shop/does-not-exist"
+  },
+  {
+    "size": "mobile",
+    "name": "home",
+    "route": "/",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/"
+  },
+  {
+    "size": "mobile",
+    "name": "categories",
+    "route": "/categories",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/categories"
+  },
+  {
+    "size": "mobile",
+    "name": "search",
+    "route": "/search",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/search"
+  },
+  {
+    "size": "mobile",
+    "name": "products",
+    "route": "/products",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/products"
+  },
+  {
+    "size": "mobile",
+    "name": "login",
+    "route": "/login",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/login"
+  },
+  {
+    "size": "mobile",
+    "name": "register",
+    "route": "/register",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/register"
+  },
+  {
+    "size": "mobile",
+    "name": "cart",
+    "route": "/cart",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/login?next=%2Fcart"
+  },
+  {
+    "size": "mobile",
+    "name": "shop-missing",
+    "route": "/shop/does-not-exist",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "url": "/shop/does-not-exist"
+  }
+]

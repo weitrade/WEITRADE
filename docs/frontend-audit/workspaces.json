@@ -1,0 +1,104 @@
+[
+  {
+    "name": "customer",
+    "width": 390,
+    "over": 0,
+    "height": 2183,
+    "head": "Good to see you, preview.",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "customer",
+    "width": 1440,
+    "over": 0,
+    "height": 1144,
+    "head": "Good to see you, preview.",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "customer",
+    "width": 320,
+    "over": 0,
+    "height": 2297,
+    "head": "Good to see you, preview.",
+    "targets": 0
+  },
+  {
+    "name": "customer",
+    "width": 768,
+    "over": 0,
+    "height": 1794,
+    "head": "Good to see you, preview.",
+    "targets": 0
+  },
+  {
+    "name": "seller",
+    "width": 390,
+    "over": 0,
+    "height": 4838,
+    "head": "Dashboard",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "seller",
+    "width": 1440,
+    "over": 0,
+    "height": 2461,
+    "head": "Dashboard",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "seller",
+    "width": 320,
+    "over": 0,
+    "height": 5280,
+    "head": "Dashboard",
+    "targets": 0
+  },
+  {
+    "name": "seller",
+    "width": 768,
+    "over": 0,
+    "height": 3511,
+    "head": "Dashboard",
+    "targets": 1
+  },
+  {
+    "name": "admin",
+    "width": 390,
+    "over": 0,
+    "height": 844,
+    "head": "Dashboard",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "admin",
+    "width": 1440,
+    "over": 0,
+    "height": 844,
+    "head": "Dashboard",
+    "targets": 0,
+    "issues": []
+  },
+  {
+    "name": "admin",
+    "width": 320,
+    "over": 0,
+    "height": 844,
+    "head": "Dashboard",
+    "targets": 0
+  },
+  {
+    "name": "admin",
+    "width": 768,
+    "over": 0,
+    "height": 844,
+    "head": "Dashboard",
+    "targets": 0
+  }
+]

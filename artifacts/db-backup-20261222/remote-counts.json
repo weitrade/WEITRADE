@@ -1,0 +1,110 @@
+[
+  {
+    "approx_rows": 0,
+    "table_name": "audit_logs"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "cart_items"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "carts"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "commission_records"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "commission_rules"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "order_fulfilments"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "order_items"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "order_status_history"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "orders"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "payment_transactions"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "product_images"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "product_upload_packages"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "products"
+  },
+  {
+    "approx_rows": 2,
+    "table_name": "profiles"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "seller_analytics_events"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "seller_product_quotas"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "seller_profiles"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "seller_review_notes"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "seller_subscriptions"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "shop_members"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "shop_review_notes"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "shop_storefront_themes"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "shops"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "sponsored_listings"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "storefront_themes"
+  },
+  {
+    "approx_rows": 0,
+    "table_name": "subscription_plans"
+  },
+  {
+    "approx_rows": 3,
+    "table_name": "user_roles"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "location",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "location",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "location",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "location",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "location",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "detail",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

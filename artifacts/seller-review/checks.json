@@ -1,0 +1,572 @@
+[
+  {
+    "mode": "dashboard",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "dashboard",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "dashboard",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "dashboard",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "dashboard",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products-new",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products-new",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products-new",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products-new",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products-new",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "productsDetail-edit",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "productsDetail-edit",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "productsDetail-edit",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "productsDetail-edit",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "productsDetail-edit",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops-new",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops-new",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops-new",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops-new",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shops-new",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-edit",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-edit",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-edit",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-edit",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-edit",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-preview",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-preview",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-preview",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-preview",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "shopsDetail-preview",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "analytics",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "analytics",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "analytics",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "analytics",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "analytics",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "orders",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "orders",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "orders",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "orders",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "orders",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersDetail",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersDetail",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersDetail",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersDetail",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersDetail",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messages",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messages",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messages",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messages",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messages",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesDetail",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesDetail",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesDetail",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesDetail",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesDetail",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "promotions",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "promotions",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "promotions",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "promotions",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "promotions",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "commissions",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "commissions",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "commissions",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "commissions",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "commissions",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "subscriptions",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "subscriptions",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "subscriptions",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "subscriptions",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "subscriptions",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "settings",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "settings",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "settings",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "settings",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "settings",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersEmpty",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersEmpty",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersEmpty",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersEmpty",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "ordersEmpty",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesEmpty",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesEmpty",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesEmpty",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesEmpty",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "messagesEmpty",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]

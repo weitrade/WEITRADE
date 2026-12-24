@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weitrade | Cart and checkout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#103f32;font:16px/1.5 system-ui}
+header{background:#092d25;padding:30px 6%;color:white}
+strong{color:#f0d78c;font-size:12px;letter-spacing:.12em}
+h1{font:normal clamp(30px,5vw,54px) Georgia;margin:12px 0}
+p{max-width:720px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 10px}
+button{border:1px solid #bcd5c6;background:white;color:#103f32;font:inherit;padding:10px 16px;cursor:pointer;border-radius:12px}
+button[aria-pressed=true]{background:#103f32;color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;max-width:1450px;margin:auto;padding:16px}
+img{width:100%;display:block;border-radius:12px;border:1px solid #dcebe2}
+a{color:inherit}h2{font-size:17px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><strong>WEITRADE / SHOPPING FLOW</strong><h1>Cart and checkout</h1>
+<p>Component previews with local test items and long names to check wrapping. Open an image for the full-size view. No real orders were placed.</p></header>
+<nav aria-label="Preview state"></nav>
+<main><section><h2>Phone · 390 px</h2><a><img alt="Mobile"></a></section><section><h2>Desktop · 1440 px</h2><a><img alt="Desktop"></a></section></main>
+<script>
+const nav=document.querySelector('nav')
+for(const [key,label] of Object.entries({cart:'Cart',checkout:'Checkout',stock:'Unavailable items',empty:'Empty cart',error:'Load failure'})){
+ const btn=document.createElement('button')
+ btn.textContent=label
+ btn.onclick=()=>{
+ for(const other of nav.children)other.setAttribute('aria-pressed',String(btn===other))
+ document.querySelectorAll('img').forEach((image,i)=>{
+ image.alt=label+(i?' on desktop':' on mobile')
+ image.parentElement.href=image.src=key+(i?'1440':'390')+'.png'
+ })
+ }
+ nav.append(btn)
+}
+nav.children[0].click()
+</script></html>

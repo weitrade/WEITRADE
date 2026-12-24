@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 5,
+    "shops": 6
+  },
+  {
+    "path": "/categories",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 0,
+    "shops": 0
+  },
+  {
+    "path": "/products",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 5,
+    "shops": 5
+  },
+  {
+    "path": "/search",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 5,
+    "shops": 6
+  },
+  {
+    "path": "/seller/onboarding",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 0,
+    "shops": 0
+  },
+  {
+    "path": "/sign-in",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 0,
+    "shops": 0
+  },
+  {
+    "path": "/sign-up",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 0,
+    "shops": 0
+  },
+  {
+    "path": "/forbidden",
+    "jsErrors": 0,
+    "badResponses": 0,
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": false,
+    "products": 0,
+    "shops": 0
+  }
+]

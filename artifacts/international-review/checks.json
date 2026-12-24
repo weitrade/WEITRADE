@@ -1,0 +1,302 @@
+[
+  {
+    "mode": "seller",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "seller",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "admin",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "admin",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "admin",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "admin",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "admin",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "customer",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "customer",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "customer",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "customer",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "customer",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "products",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "catalogue",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "catalogue",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "catalogue",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "catalogue",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "catalogue",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "checkout",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "cart",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "search",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "directory",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "directory",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "directory",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "directory",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "directory",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "onboarding",
+    "width": 320,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "onboarding",
+    "width": 390,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "onboarding",
+    "width": 768,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "onboarding",
+    "width": 1024,
+    "over": 0,
+    "issues": []
+  },
+  {
+    "mode": "onboarding",
+    "width": 1440,
+    "over": 0,
+    "issues": []
+  }
+]
