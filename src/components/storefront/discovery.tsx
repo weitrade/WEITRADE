@@ -1,13 +1,25 @@
+import { DiscoveryForm } from "./discovery-form";
 import { translator } from "@/i18n/translate";
 import { getLocale } from "next-intl/server";
 import { useLocale } from "next-intl";
 import { T, SearchInput } from "@/components/preferences";
 import { countries, currencies, regions, countryName } from "@/lib/markets";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Search, X, Store } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  PackageSearch,
+  RotateCw,
+  Search,
+  X,
+  Store,
+} from "lucide-react";
 import { getCategoryBySlug, marketplaceCategories } from "@/config/categories";
-import { RealShopCard } from "@/components/home/featured-shops";
-import { Button } from "@/components/ui/button";
+import {
+  RealShopCard,
+  shopGridClass,
+} from "@/components/home/featured-shops";
+import { Button, buttonStyles } from "@/components/ui/button";
 import { getAuthContext } from "@/lib/auth/session";
 import { getPublicProducts } from "@/lib/data/public-products";
 import { searchPublicShops } from "@/lib/data/shops";
@@ -77,22 +89,35 @@ function Notice({
 }) {
   const localize = translator(useLocale());
 
+  const Icon = failed ? RotateCw : PackageSearch;
+
   return (
-    <div role="status" className="rounded-card border border-line bg-white p-6">
-      <p className="font-display text-lg font-bold">
-        {failed ? "We couldn’t load " + kind : "No matching " + kind}
-      </p>
-      <p className="mt-1 text-sm text-muted">
-        {failed
-          ? localize("Check your connection or try again in a moment.")
-          : localize("Try a shorter search or choose a different department.")}
-      </p>
+    <div
+      role="status"
+      className="flex flex-col gap-4 rounded-card border border-dashed border-line bg-surface p-5 sm:flex-row sm:items-center sm:p-6"
+    >
+      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100">
+        <Icon aria-hidden="true" className="size-6" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-lg font-bold">
+          {failed ? "We couldn’t load " + kind : "No matching " + kind}
+        </p>
+        <p className="mt-1 text-sm text-muted">
+          {failed
+            ? localize("Check your connection or try again in a moment.")
+            : localize("Try a shorter search or choose a different department.")}
+        </p>
+      </div>
       {failed ? (
-        <a href={retry} className="market-link">
+        <a href={retry} className={buttonStyles({ variant: "secondary", size: "sm" })}>
           {localize("Try again")}
         </a>
       ) : (
-        <Link href="/categories" className="market-link">
+        <Link
+          href="/categories"
+          className={buttonStyles({ variant: "secondary", size: "sm" })}
+        >
           {localize("Browse departments")}{" "}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -177,7 +202,7 @@ export async function Discovery({
               id={combined ? "Search products and shops" : "Explore products"}
             />
           </h1>
-          <form
+          <DiscoveryForm
             id="filters"
             key={url()}
             role="search"
@@ -322,7 +347,7 @@ export async function Discovery({
                 )}
               </p>
             )}
-          </form>
+          </DiscoveryForm>
         </div>
       </div>
       <div className="container-page pb-12">
@@ -409,7 +434,7 @@ export async function Discovery({
               </Link>
             </div>
             {shops.data.length ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={shopGridClass(shops.data.length)}>
                 {shops.data.map((shop) => (
                   <RealShopCard key={shop.id} shop={shop} />
                 ))}

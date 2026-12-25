@@ -2,9 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 
 import { getAuthContext } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+
+const shopIdSchema = z.string().uuid();
+const conversationIdSchema = z.string().uuid();
+const bodySchema = z.string().trim().min(1).max(2000);
+const subjectSchema = z.string().trim().max(160);
 
 export async function startConversationAction(formData: FormData) {
   const auth = await getAuthContext();
@@ -12,20 +18,29 @@ export async function startConversationAction(formData: FormData) {
     redirect("/login");
   }
 
-  const shopId = String(formData.get("shopId") ?? "");
-  const productId = String(formData.get("productId") ?? "");
-  const subject = String(formData.get("subject") ?? "").trim().slice(0, 160);
-  const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
+  const shopId = shopIdSchema.safeParse(formData.get("shopId")).data;
+  const productId = z.string().uuid().safeParse(formData.get("productId")).data;
+  const subject = subjectSchema.safeParse(formData.get("subject") ?? "").data;
+  const body = bodySchema.safeParse(formData.get("body")).data;
 
-  if (!shopId || body.length < 1) return;
+  if (!shopId || !body) return;
 
   const supabase = await createClient();
+  const { data: shop } = await supabase
+    .from("shops")
+    .select("id, status, owner_id")
+    .eq("id", shopId)
+    .maybeSingle();
+
+  if (!shop || !["approved", "active"].includes(String(shop.status))) return;
+  if (shop.owner_id === auth.user.id) return;
+
   const { data: conv, error } = await supabase
     .from("conversations")
     .insert({
       customer_id: auth.user.id,
       shop_id: shopId,
-      product_id: productId || null,
+      product_id: productId ?? null,
       subject: subject || null,
     })
     .select("id")
@@ -40,6 +55,9 @@ export async function startConversationAction(formData: FormData) {
   });
 
   revalidatePath("/customer/messages");
+  revalidatePath("/seller/messages");
+  revalidatePath("/customer/notifications");
+  revalidatePath("/seller/notifications");
   redirect(`/customer/messages/${(conv as { id: string }).id}`);
 }
 
@@ -47,9 +65,11 @@ export async function sendMessageAction(formData: FormData) {
   const auth = await getAuthContext();
   if (!auth) return;
 
-  const conversationId = String(formData.get("conversationId") ?? "");
-  const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
-  if (!conversationId || body.length < 1) return;
+  const conversationId = conversationIdSchema.safeParse(
+    formData.get("conversationId"),
+  ).data;
+  const body = bodySchema.safeParse(formData.get("body")).data;
+  if (!conversationId || !body) return;
 
   const supabase = await createClient();
   await supabase.from("conversation_messages").insert({
@@ -65,13 +85,20 @@ export async function sendMessageAction(formData: FormData) {
 
   revalidatePath(`/customer/messages/${conversationId}`);
   revalidatePath(`/seller/messages/${conversationId}`);
+  revalidatePath("/customer/messages");
+  revalidatePath("/seller/messages");
+  revalidatePath("/customer/notifications");
+  revalidatePath("/seller/notifications");
 }
 
 export async function markConversationReadAction(formData: FormData) {
   const auth = await getAuthContext();
   if (!auth) return;
-  const conversationId = String(formData.get("conversationId") ?? "");
+  const conversationId = conversationIdSchema.safeParse(
+    formData.get("conversationId"),
+  ).data;
   if (!conversationId) return;
+
   const supabase = await createClient();
   await supabase
     .from("conversation_messages")
@@ -79,6 +106,11 @@ export async function markConversationReadAction(formData: FormData) {
     .eq("conversation_id", conversationId)
     .neq("sender_id", auth.user.id)
     .is("read_at", null);
+
   revalidatePath(`/customer/messages/${conversationId}`);
   revalidatePath(`/seller/messages/${conversationId}`);
+  revalidatePath("/customer/messages");
+  revalidatePath("/seller/messages");
+  revalidatePath("/customer/notifications");
+  revalidatePath("/seller/notifications");
 }

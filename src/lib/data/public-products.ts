@@ -26,6 +26,7 @@ export interface PublicProductCard {
   shopCountry: string;
   shopCity: string | null;
   shopDistrict: string | null;
+  publishedAt: string | null;
   updatedAt: string;
 }
 
@@ -118,6 +119,35 @@ interface ProductDetailRow {
 
 const PUBLIC_SHOP_STATUSES = ["approved", "active"] as const;
 
+const PRODUCT_LIST_SELECT =
+  "id, shop_id, name, category, currency, price_rwf, stock_quantity, updated_at, published_at, created_at, shops!inner(id, name, slug, country, city, district, status)";
+
+function mapProductCards(
+  rows: ProductListRow[],
+  signedByProduct: Awaited<ReturnType<typeof getSignedProductImages>>,
+): PublicProductCard[] {
+  return rows.map((product) => {
+    const firstImage = signedByProduct[product.id]?.[0];
+    return {
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      currency: product.currency as string,
+      priceRwf: product.price_rwf,
+      stockQuantity: product.stock_quantity,
+      imageUrl: firstImage?.signedUrl ?? null,
+      shopId: product.shop_id,
+      shopName: product.shops.name,
+      shopSlug: product.shops.slug,
+      shopCountry: product.shops.country,
+      shopCity: product.shops.city,
+      shopDistrict: product.shops.district,
+      publishedAt: product.published_at,
+      updatedAt: product.updated_at,
+    };
+  });
+}
+
 function mapShopFromRow(row: ProductDetailRow["shops"]): PublicShop {
   return {
     id: row.id,
@@ -200,10 +230,7 @@ export async function getPublicProducts(
 
     let request = supabase
       .from("products")
-      .select(
-        "id, shop_id, name, category, currency, price_rwf, stock_quantity, updated_at, published_at, created_at, shops!inner(id, name, slug, country, city, district, status)",
-        { count: "exact" },
-      )
+      .select(PRODUCT_LIST_SELECT, { count: "exact" })
       .eq("status", "published")
       .in("shops.status", [...PUBLIC_SHOP_STATUSES]);
     if (options.country) request = request.eq("shops.country", options.country);
@@ -254,25 +281,7 @@ export async function getPublicProducts(
       data.map((product) => product.id),
     );
 
-    const items: PublicProductCard[] = data.map((product) => {
-      const firstImage = signedByProduct[product.id]?.[0];
-      return {
-        id: product.id,
-        name: product.name,
-        category: product.category,
-        currency: product.currency as string,
-        priceRwf: product.price_rwf,
-        stockQuantity: product.stock_quantity,
-        imageUrl: firstImage?.signedUrl ?? null,
-        shopId: product.shop_id,
-        shopName: product.shops.name,
-        shopSlug: product.shops.slug,
-        shopCountry: product.shops.country,
-        shopCity: product.shops.city,
-        shopDistrict: product.shops.district,
-        updatedAt: product.updated_at,
-      };
-    });
+    const items: PublicProductCard[] = mapProductCards(data, signedByProduct);
 
     return {
       data: items,
@@ -288,6 +297,110 @@ export async function getPublicProducts(
       ...empty,
       error: "We could not load products right now. Please try again shortly.",
     };
+  }
+}
+
+/**
+ * Counts published products per category for one shop's public storefront.
+ * Uses the session-scoped client so RLS still decides what is visible.
+ */
+export async function getShopCategoryCounts(
+  shopId: string,
+): Promise<Array<{ category: string; count: number }>> {
+  if (!getPublicSupabaseConfig() || !UUID_PATTERN.test(shopId)) return [];
+
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("products")
+      .select("category")
+      .eq("shop_id", shopId)
+      .eq("status", "published")
+      .returns<Array<{ category: string }>>();
+
+    if (error || !data) {
+      if (error) console.error("Unable to load shop categories.", error);
+      return [];
+    }
+
+    const counts = new Map<string, number>();
+    for (const row of data) {
+      counts.set(row.category, (counts.get(row.category) ?? 0) + 1);
+    }
+
+    return [...counts.entries()]
+      .map(([category, count]) => ({ category, count }))
+      .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("Unable to load shop categories.", error);
+    return [];
+  }
+}
+
+/**
+ * Real best-selling published products for one public shop, ranked by units on
+ * non-cancelled orders. Returns an empty list when no sales data exists or the
+ * aggregate function is unavailable, so the storefront can hide the section.
+ */
+export async function getShopBestSellers(
+  shopId: string,
+  limit = 4,
+): Promise<PublicProductCard[]> {
+  if (!getPublicSupabaseConfig() || !UUID_PATTERN.test(shopId)) return [];
+
+  try {
+    const supabase = await createClient();
+    const { data: rankedData, error } = await supabase.rpc(
+      "public_shop_best_sellers",
+      {
+        p_shop_id: shopId,
+        p_limit: limit,
+      },
+    );
+    const ranked = rankedData as unknown as Array<{
+      product_id: string;
+      units_sold: number | string;
+    }> | null;
+
+    if (error || !ranked?.length) {
+      if (error) console.error("Unable to load best sellers.", error);
+      return [];
+    }
+
+    const ids = ranked
+      .map((row) => row.product_id)
+      .filter((id) => UUID_PATTERN.test(id))
+      .slice(0, limit);
+    if (ids.length === 0) return [];
+
+    const { data, error: productsError } = await supabase
+      .from("products")
+      .select(PRODUCT_LIST_SELECT)
+      .in("id", ids)
+      .eq("shop_id", shopId)
+      .eq("status", "published")
+      .returns<ProductListRow[]>();
+
+    if (productsError || !data) {
+      if (productsError) console.error("Unable to load best seller products.", productsError);
+      return [];
+    }
+
+    const signedByProduct = await getSignedProductImages(
+      data.map((product) => product.id),
+    );
+    const byId = new Map(
+      mapProductCards(data, signedByProduct).map((product) => [product.id, product]),
+    );
+
+    return ids
+      .map((id) => byId.get(id))
+      .filter((product): product is PublicProductCard => Boolean(product));
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("Unable to load best sellers.", error);
+    return [];
   }
 }
 

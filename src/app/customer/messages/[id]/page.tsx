@@ -11,6 +11,7 @@ import {
   sendMessageAction,
 } from "@/lib/messaging/actions";
 import { AccountPage } from "@/components/shared/customer-ui";
+import { ConversationReadMarker } from "@/components/messages/conversation-read-marker";
 
 export async function generateMetadata(): Promise<Metadata> {
   const translated = translator(await getLocale());
@@ -49,6 +50,7 @@ export default async function CustomerConversationPage({
         </form>
       }
     >
+      <ConversationReadMarker conversationId={data.id} />
       <div className="mx-auto max-w-3xl rounded-panel border border-line bg-white p-4 sm:p-6">
         <ol className="space-y-5">
           {data.messages.map((m) => (

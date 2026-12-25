@@ -54,7 +54,7 @@ export default async function SellerSettingsPage() {
         }
       />
 
-      <div className="grid gap-6 items-start xl:grid-cols-[1.3fr_1fr]">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card className="border-t-4 border-t-brand-700">
           <CardBody>
             <h2 className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
@@ -76,7 +76,7 @@ export default async function SellerSettingsPage() {
           </CardBody>
         </Card>
 
-        <aside className="space-y-5 xl:sticky xl:top-24">
+        <aside className="min-w-0 space-y-5 xl:sticky xl:top-24">
           <Card className="bg-brand-50 border-brand-200">
             <CardBody>
               <div className="flex items-center gap-3">

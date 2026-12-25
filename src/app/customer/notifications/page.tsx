@@ -19,11 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: translated("Notifications") };
 }
 
-export default async function CustomerNotificationsPage() {
+export default async function CustomerNotificationsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ filter?: string }>;
+}) {
   const localize = translator(await getLocale());
 
   await requireUser("/customer/notifications");
   const { data, error, unreadCount } = await getNotifications();
+  const resolved = await searchParams;
+  const showUnread = resolved?.filter === "unread";
+  const visible = showUnread ? data.filter((item) => !item.readAt) : data;
 
   return (
     <AccountPage
@@ -39,12 +46,34 @@ export default async function CustomerNotificationsPage() {
         )
       }
     >
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Link
+          href="/customer/notifications"
+          className={
+            showUnread
+              ? "rounded-lg bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800"
+              : "rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white"
+          }
+        >
+          {localize("All")}
+        </Link>
+        <Link
+          href="/customer/notifications?filter=unread"
+          className={
+            showUnread
+              ? "rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white"
+              : "rounded-lg bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800"
+          }
+        >
+          {localize("Unread")} ({unreadCount})
+        </Link>
+      </div>
       <AccountState
         error={localize(error)}
         empty={!data.length ? localize("No notifications yet") : undefined}
       >
         <ul className="divide-y divide-line overflow-hidden rounded-panel border border-line bg-white">
-          {data.map((n) => {
+          {visible.map((n) => {
             const href = safeNextPath(n.link, "");
             return (
               <li

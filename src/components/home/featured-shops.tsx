@@ -14,9 +14,17 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { PublicShopCard } from "@/types/domain";
+import { cn } from "@/lib/utils";
 
 interface FeaturedShopsProps {
   shops: PublicShopCard[];
+}
+
+/** Centres one or two shop cards instead of leaving empty grid columns. */
+export function shopGridClass(count: number) {
+  if (count === 1) return "mx-auto grid max-w-md gap-5";
+  if (count === 2) return "mx-auto grid max-w-3xl gap-5 sm:grid-cols-2";
+  return "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
 }
 
 function shopLocation(
@@ -199,7 +207,7 @@ export function FeaturedShops({ shops }: FeaturedShopsProps) {
         />
 
         {hasRealShops ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={cn("mt-8", shopGridClass(shops.length))}>
             {shops.map((shop) => (
               <RealShopCard key={shop.id} shop={shop} />
             ))}

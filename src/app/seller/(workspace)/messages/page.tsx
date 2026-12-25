@@ -54,8 +54,9 @@ export default async function SellerMessagesPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-lg font-bold">
-                      {c.shopName}
+                      {c.subject || localize("Conversation with customer")}
                     </h2>
+                    <p className="text-xs text-muted">{c.shopName}</p>
                     <span className="text-xs text-muted">
                       {localize.date(c.lastMessageAt)}
                     </span>

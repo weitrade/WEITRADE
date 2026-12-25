@@ -101,7 +101,7 @@ export function DashboardPanel({
           <Link
             href={href}
             aria-label={localize("View all") + " " + localize(title)}
-            className="text-xs font-bold text-brand-700 hover:underline"
+            className="inline-flex min-h-9 shrink-0 items-center rounded-lg px-2 text-xs font-bold text-brand-700 hover:bg-brand-50 hover:underline"
           >
             {localize("View all →")}
           </Link>

@@ -116,6 +116,21 @@ export const BRAND_PALETTES: Record<BrandColor, BrandPalette> = {
   },
 };
 
+/**
+ * Fixed Weitrade storefront palette. The public seller storefront keeps the
+ * marketplace blue-and-white identity instead of the seller-selected palette.
+ */
+export const STOREFRONT_THEME = {
+  primary: "#0756B9",
+  deep: "#063B80",
+  accent: "#2D83E8",
+  soft: "#F3F7FC",
+  canvas: "#FFFFFF",
+  ink: "#10233F",
+  onSoft: "#063B80",
+  border: "#D6E3F5",
+} as const;
+
 export const BRAND_PALETTE_LIST: readonly BrandPalette[] = BRAND_COLOR_IDS.map(
   (id) => BRAND_PALETTES[id],
 );

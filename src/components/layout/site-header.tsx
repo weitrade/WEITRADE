@@ -129,7 +129,7 @@ export async function SiteHeader() {
           </nav>
           <nav
             aria-label={localize("Departments")}
-            className="flex min-w-0 gap-5 overflow-x-auto border-l border-line pl-6 text-sm text-muted"
+            className="hide-scrollbar flex min-w-0 gap-5 overflow-x-auto border-l border-line pl-6 text-sm text-muted"
           >
             {marketplaceCategories.map((category) => (
               <Link

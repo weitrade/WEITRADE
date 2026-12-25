@@ -23,6 +23,7 @@ import {
   Store,
   Tags,
   UserCheck,
+  UserPlus,
   UserRound,
   UsersRound,
   Wallet,
@@ -56,8 +57,9 @@ export const customerNav: WorkspaceNavItem[] = [
   { label: "Security & sign-in", href: "/customer/security", icon: ShieldCheck },
   { label: "Orders", href: "/customer/orders", icon: Package },
   { label: "Wishlist", href: "/customer/wishlist", icon: Heart },
+  { label: "Following", href: "/customer/following", icon: UserPlus },
   { label: "Messages", href: "/customer/messages", icon: MessageSquare },
-  { label: "Notifications", href: "/customer/notifications", icon: Bell },
+  { label: "Notifications", href: "/seller/notifications", icon: Bell },
 ];
 
 export const sellerNav: WorkspaceNavItem[] = [
@@ -66,7 +68,8 @@ export const sellerNav: WorkspaceNavItem[] = [
   { label: "Products", href: "/seller/products", icon: Package },
   { label: "Orders", href: "/seller/orders", icon: ShoppingBag },
   { label: "Messages", href: "/seller/messages", icon: MessageSquare },
-  { label: "Notifications", href: "/customer/notifications", icon: Bell },
+  { label: "Followers", href: "/seller/followers", icon: UsersRound },
+  { label: "Notifications", href: "/seller/notifications", icon: Bell },
   { label: "Analytics", href: "/seller/analytics", icon: BarChart3 },
   {
     label: "Subscriptions",
@@ -93,7 +96,7 @@ export const adminNav: WorkspaceNavItem[] = [
   { group: "Marketplace", label: "Customers", href: "/admin/customers", icon: UserRound },
   { group: "Marketplace", label: "Products", href: "/admin/products", icon: Package },
   { group: "Operations", label: "Orders", href: "/admin/orders", icon: ShoppingBag },
-  { group: "Operations", label: "Payments", href: "/admin/payments", icon: CreditCard, planned: true },
+  { group: "Operations", label: "Payments", href: "/admin/payments", icon: CreditCard },
   { group: "Operations", label: "Reports", href: "/admin/reports", icon: FileText },
   { group: "Business", label: "Store themes", href: "/admin/themes", icon: Palette },
   {

@@ -1,5 +1,9 @@
 // English keys are application copy. Interpolated values are inserted after translation.
 export const catalog: Record<string, [string, string]> = {
+  "Publication cannot be restored because this product has no images.": [
+    "Impossible de rétablir la publication de ce produit sans photo.",
+    "Bidhaa hii haiwezi kuchapishwa tena kwa sababu haina picha.",
+  ],
   '"{0}" is not available while this application is in its current status. Refresh the page to see the latest options.':
     [
       '"{0}" n\'est pas disponible pendant que cette application est dans son état actuel. Rafraîchir la page pour voir les dernières options.',

@@ -6,7 +6,6 @@ import { ArrowRight, Package } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
 import { PublicProductGrid } from "@/components/storefront/public-product-card";
 import {
   getPublicProducts,
@@ -62,26 +61,30 @@ export async function PopularProducts({
           <PublicProductGrid products={products} signedIn={signedIn} />
         </div>
       ) : (
-        <EmptyState
-          icon={Package}
-          className="mt-8"
-          eyebrow={localize("Approved shops only")}
-          title={localize("No products have been listed yet.")}
-          description={localize(
-            "As soon as approved shops publish their first products, they will appear here with genuine photos, prices in each shop’s currency and availability.",
-          )}
-          action={
-            <ButtonLink href="/categories" variant="secondary">
+        <div className="mt-6 flex flex-col gap-4 rounded-panel border border-dashed border-line bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100">
+            <Package aria-hidden="true" className="size-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg font-semibold text-ink">
+              {localize("No products have been listed yet.")}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">
+              {localize(
+                "As soon as approved shops publish their first products, they will appear here with genuine photos, prices in each shop’s currency and availability.",
+              )}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <ButtonLink href="/categories" variant="secondary" size="sm">
               <Translation id="Explore categories" />
               <ArrowRight aria-hidden="true" className="size-4" />
             </ButtonLink>
-          }
-          secondaryAction={
-            <ButtonLink href="/seller/onboarding" variant="ghost">
+            <ButtonLink href="/seller/onboarding" variant="ghost" size="sm">
               <Translation id="Apply to sell" />
             </ButtonLink>
-          }
-        />
+          </div>
+        </div>
       )}
     </section>
   );

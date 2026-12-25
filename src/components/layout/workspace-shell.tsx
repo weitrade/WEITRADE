@@ -563,7 +563,9 @@ export function WorkspaceShell({
                 href={
                   variant === "admin"
                     ? "/admin/security"
-                    : `/customer/notifications`
+                    : variant === "seller"
+                      ? "/seller/notifications"
+                      : "/customer/notifications"
                 }
                 aria-label={
                   unreadNotifications > 0

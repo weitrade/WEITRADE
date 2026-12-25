@@ -22,6 +22,9 @@ const STEP_UP_REQUIRED_MESSAGE = "This high-risk action requires a recently conf
 function translateProductModerationError(error: { code?: string; message?: string }): string {
   const message = error.message?.toLowerCase() ?? "";
   if (message.includes("multi-factor") || message.includes("aal2")) return MFA_REQUIRED_MESSAGE;
+  if (error.code === "23514" && message.includes("at least one product image")) {
+    return "Publication cannot be restored because this product has no images.";
+  }
   if (message.includes("only administrators")) return "Only administrators can moderate products.";
   if (message.includes("reason is required") || message.includes("between 5 and 500")) {
     return "Add a short reason (between 5 and 500 characters) so the record is complete.";

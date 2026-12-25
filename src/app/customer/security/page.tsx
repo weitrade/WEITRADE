@@ -56,23 +56,55 @@ export default async function CustomerSecurityPage() {
         </Panel>
       </div>
       <section
-        className="min-w-0 overflow-x-auto"
+        className="min-w-0"
         aria-label={localize("Manage account security")}
       >
-        <Suspense
-          fallback={
-            <p>
-              <Translation id="Loading settings…" />
-            </p>
-          }
-        >
-          <UserProfile
-            routing="hash"
-            appearance={{
-              elements: { rootBox: "w-full max-w-full", cardBox: "max-w-full" },
-            }}
-          />
-        </Suspense>
+        <div className="mb-3">
+          <h2 className="font-display text-xl font-bold tracking-tight text-brand-950">
+            {localize("Account settings")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            {localize(
+              "Change your password, add a phone number or set up multi-factor authentication.",
+            )}
+          </p>
+        </div>
+        <div className="min-w-0 overflow-x-auto">
+          <Suspense
+            fallback={
+              <p>
+                <Translation id="Loading settings…" />
+              </p>
+            }
+          >
+            <UserProfile
+              routing="hash"
+              appearance={{
+                variables: {
+                  colorPrimary: "#0751bf",
+                  colorForeground: "#0b1934",
+                  colorMutedForeground: "#526582",
+                  colorBackground: "#ffffff",
+                  borderRadius: "0.8rem",
+                  fontFamily: "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif",
+                },
+                elements: {
+                  rootBox: "w-full max-w-full",
+                  cardBox:
+                    "w-full max-w-full overflow-hidden rounded-panel border border-line shadow-soft",
+                  card: "w-full max-w-full border-0 shadow-none",
+                  headerTitle:
+                    "font-display tracking-tight text-brand-950",
+                  headerSubtitle: "text-muted",
+                  navbar: "bg-surface-muted/60",
+                  pageScrollBox: "p-0 sm:p-2",
+                  formButtonPrimary: "min-h-10 rounded-xl font-semibold",
+                  formFieldInput: "min-h-10",
+                },
+              }}
+            />
+          </Suspense>
+        </div>
       </section>
     </AccountPage>
   );

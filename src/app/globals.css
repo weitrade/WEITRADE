@@ -383,6 +383,14 @@
 .dashboard-tile:nth-child(3) {background:linear-gradient(120deg,#6120cf,#8532e3)}
 .dashboard-tile:nth-child(4) {background:linear-gradient(120deg,#ffa408,#ffd154);color:#271b04}
 
+/* Storefront shell keeps the Weitrade blue-and-white storefront readable in night mode. */
+.night .storefront-shell {
+  --shop-soft: #0b162e;
+  --shop-border: #2c405e;
+  --shop-ink: #f0f6ff;
+  --shop-canvas: #101e36;
+}
+
 /* Night surfaces retain the marketplace blues and seller artwork. */
 html.night {
  color-scheme:dark;

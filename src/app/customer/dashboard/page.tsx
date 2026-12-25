@@ -10,6 +10,7 @@ import {
   CircleCheck,
   Heart,
   MessageSquare,
+  UserPlus,
   Package,
   ShieldCheck,
   ShoppingBag,
@@ -58,6 +59,7 @@ export default async function CustomerDashboardPage() {
   const quickLinks = [
     { label: "My orders", href: "/customer/orders", icon: Package },
     { label: "Wishlist", href: "/customer/wishlist", icon: Heart },
+    { label: "Following", href: "/customer/following", icon: UserPlus },
     { label: "Messages", href: "/customer/messages", icon: MessageSquare },
     { label: "Notifications", href: "/customer/notifications", icon: Bell },
   ];
@@ -83,6 +85,7 @@ export default async function CustomerDashboardPage() {
             hint: [
               "Track purchases",
               "Saved products",
+              "Followed shops",
               "Contact shops",
               "Account updates",
             ][i],
@@ -173,11 +176,27 @@ export default async function CustomerDashboardPage() {
             </Link>
           </Panel>
           <Link
-            className="flex items-center gap-3 rounded-card bg-brand-50 p-5 font-bold text-brand-900"
-            href="/seller/onboarding"
+            className="flex items-center gap-3 rounded-card border border-brand-100 bg-brand-50 p-5 text-brand-900 transition-colors hover:border-brand-300 hover:bg-brand-100"
+            href={auth.isSeller ? "/seller/dashboard" : "/seller/onboarding"}
           >
-            <Store size={19} /> {localize("Sell on Weitrade")}{" "}
-            <ArrowRight size={16} className="ml-auto" />
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-soft ring-1 ring-inset ring-brand-100">
+              <Store size={19} aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold">
+                {localize(
+                  auth.isSeller ? "Seller workspace" : "Sell on Weitrade",
+                )}
+              </span>
+              <span className="mt-0.5 block text-xs font-medium text-ink-soft">
+                {localize(
+                  auth.isSeller
+                    ? "Manage your shops, products and orders."
+                    : "Apply to open your own storefront.",
+                )}
+              </span>
+            </span>
+            <ArrowRight size={16} className="ml-auto shrink-0" />
           </Link>
         </div>
       </div>

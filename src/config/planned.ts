@@ -51,18 +51,6 @@ export const sellerPlannedSections: PlannedMap = {
 };
 
 export const adminPlannedSections: PlannedMap = {
-  payments: {
-    title: "Payments",
-    description:
-      "Seller payouts, commissions and payment reconciliation are planned for Phase 5.",
-    phase: 5,
-    phaseName: phaseNames[5],
-    bullets: [
-      "Track seller subscription payments",
-      "Calculate and review sales commissions",
-      "Reconcile payouts and platform revenue",
-    ],
-  },
   settings: {
     title: "Marketplace settings",
     description:

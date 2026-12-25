@@ -25,12 +25,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
-  Eye,
   MessageSquareText,
   Package,
   Plus,
   ShoppingBag,
   Store,
+  UsersRound,
   Wallet,
 } from "lucide-react";
 import Link from "next/link";
@@ -38,11 +38,8 @@ import Link from "next/link";
 import { BarList } from "@/components/charts/bar-list";
 import { CHART_COLORS } from "@/components/charts/chart-colors";
 import { DonutChart } from "@/components/charts/donut-chart";
-import {
-  ManagedShopCard,
-  isShopPublic,
-} from "@/components/seller/managed-shop-card";
-import { SellerMetric } from "@/components/seller/workspace";
+import { shopGridClass } from "@/components/home/featured-shops";
+import { ManagedShopCard } from "@/components/seller/managed-shop-card";
 import { ShopStatusBadge } from "@/components/shared/status-badge";
 
 import { Alert } from "@/components/ui/alert";
@@ -59,6 +56,7 @@ import {
 } from "@/lib/data/products";
 import { getMySellerApplication } from "@/lib/data/seller";
 import { getManagedShopActivity, getManagedShops } from "@/lib/data/shops";
+import { getShopFollowerCounts, getSellerFollowCount } from "@/lib/data/follows";
 
 export async function generateMetadata(): Promise<Metadata> {
   const translated = translator(await getLocale());
@@ -148,6 +146,16 @@ export default async function SellerDashboardPage({
       ? await getManagedShopActivity(shops, 5)
       : [];
 
+  const shopFollowerCounts =
+    shops.length > 0 && !shopsResult.error
+      ? await getShopFollowerCounts(shops.map((shop) => shop.id))
+      : new Map<string, number>();
+  const totalShopFollowers = shops.reduce(
+    (sum, shop) => sum + (shopFollowerCounts.get(shop.id) ?? 0),
+    0,
+  );
+  const sellerFollowers = await getSellerFollowCount(auth.user.id);
+
   // A multi-role account can also read its own purchases under RLS.
   const shopIds = new Set(shops.map((s) => s.id));
   const orders = ordersResult.data.filter((order) => shopIds.has(order.shopId));
@@ -162,12 +170,6 @@ export default async function SellerDashboardPage({
     0,
   );
   const analyticsData = analytics;
-
-  const liveCount = shops.filter((shop) => isShopPublic(shop)).length;
-  const reviewCount = shops.filter(
-    (shop) => shop.status === "pending_review",
-  ).length;
-  const privateCount = shops.length - liveCount;
 
   const statusCounts = Object.keys(ORDER_STATUS_LABELS).map((status) => ({
     status,
@@ -207,37 +209,6 @@ export default async function SellerDashboardPage({
       .filter((shop) => shop.canManage)
       .map(async (shop) => ({ shop, plan: await getEntitlements(shop.id) })),
   );
-
-  const stats = [
-    {
-      label: "Shops you manage",
-      value: shopsResult.error ? "—" : shops.length,
-      hint: shopsResult.error
-        ? "Shops unavailable"
-        : `${liveCount} live · ${reviewCount} in review · ${privateCount} private`,
-      icon: Store,
-    },
-    {
-      label: "Published products",
-      value: productCounts?.counts.published ?? "—",
-      hint: !productCounts
-        ? "Catalogue unavailable"
-        : `${totalProducts} total across your shops`,
-      icon: Package,
-    },
-    {
-      label: "Shop visits",
-      value: analyticsData.shopVisits.toLocaleString(),
-      hint: "Visits to your public storefronts",
-      icon: Eye,
-    },
-    {
-      label: "Product views",
-      value: analyticsData.productViews.toLocaleString(),
-      hint: "Views on product detail pages",
-      icon: BarChart3,
-    },
-  ];
 
   const showApplicationAlert =
     (!auth.isAdmin || Boolean(application)) &&
@@ -380,6 +351,13 @@ export default async function SellerDashboardPage({
             hint: "Recent commission records",
             href: "/seller/commissions",
             icon: Wallet,
+          },
+          {
+            label: "Followers",
+            value: totalShopFollowers + sellerFollowers,
+            hint: totalShopFollowers + " shop · " + sellerFollowers + " seller",
+            href: "/seller/followers",
+            icon: UsersRound,
           },
         ]}
       />
@@ -694,11 +672,6 @@ export default async function SellerDashboardPage({
           </DashboardPanel>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        {stats.map((stat) => (
-          <SellerMetric key={stat.label} {...stat} />
-        ))}
-      </div>
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl font-bold tracking-tight">
@@ -822,6 +795,16 @@ export default async function SellerDashboardPage({
                   value: orders.length,
                   color: CHART_COLORS.gold,
                 },
+                {
+                  label: "Shop followers",
+                  value: totalShopFollowers,
+                  color: CHART_COLORS.sky,
+                },
+                {
+                  label: "Seller followers",
+                  value: sellerFollowers,
+                  color: CHART_COLORS.emerald,
+                },
               ]}
               emptyLabel={localize("No engagement recorded yet")}
             />
@@ -940,7 +923,7 @@ export default async function SellerDashboardPage({
             }
           />
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className={shopGridClass(Math.min(shops.length, 4))}>
             {shops.slice(0, 4).map((shop) => (
               <ManagedShopCard key={shop.id} shop={shop} />
             ))}

@@ -10,6 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireRole } from "@/lib/auth/guards";
+import { ConversationReadMarker } from "@/components/messages/conversation-read-marker";
 import { getConversationDetail } from "@/lib/data/messages";
 import {
   sendMessageAction,
@@ -63,6 +64,7 @@ export default async function SellerConversationPage({
         }
       />
 
+      <ConversationReadMarker conversationId={data.id} />
       <Card className="mx-auto max-w-3xl">
         <CardBody className="space-y-4">
           <div className="space-y-5">

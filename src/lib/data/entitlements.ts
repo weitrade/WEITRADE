@@ -7,7 +7,11 @@ const entitlementSchema = z.object({
   name: z.string(),
   premium: z.boolean(),
   sponsored: z.boolean(),
-  limit: z.number().int().positive(),
+  analytics: z.boolean().optional(),
+  international: z.string().optional(),
+  prioritySupport: z.boolean().optional(),
+  shopLimit: z.number().int().positive().optional(),
+  limit: z.number().int().nonnegative(),
   used: z.number().int().nonnegative(),
 });
 

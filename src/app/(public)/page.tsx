@@ -2,7 +2,14 @@ import { translator } from "@/i18n/translate";
 import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, MapPin, Store } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Globe2,
+  MapPin,
+  MessageSquare,
+  Store,
+} from "lucide-react";
 import { marketplaceCategories } from "@/config/categories";
 import { getAuthContext } from "@/lib/auth/session";
 import { getFeaturedShops } from "@/lib/data/shops";
@@ -25,9 +32,53 @@ export default async function HomePage() {
     getPublicProducts({ pageSize: 6 }),
     getAuthContext(),
   ]);
+  const trustPoints = [
+    {
+      icon: BadgeCheck,
+      title: "Verified shops",
+      body: "Every shop is reviewed before it goes live.",
+    },
+    {
+      icon: Globe2,
+      title: "Shop in local currency",
+      body: "Prices show in each shop’s own currency.",
+    },
+    {
+      icon: MessageSquare,
+      title: "Talk to the seller",
+      body: "Ask about stock, delivery or pickup before you order.",
+    },
+  ];
+
   return (
     <>
       <Hero />
+      <section
+        className="container-page pt-5"
+        aria-label={localize("Why shop on Weitrade")}
+      >
+        <div className="grid gap-1 rounded-panel border border-line bg-white p-2 shadow-soft sm:grid-cols-3">
+          {trustPoints.map(({ icon: Icon, title, body }, index) => (
+            <div
+              key={title}
+              className={
+                "flex items-start gap-3 rounded-xl p-3 sm:p-4 " +
+                (index > 0 ? "sm:border-l sm:border-line" : "")
+              }
+            >
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100">
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-ink">{localize(title)}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  {localize(body)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
       <section
         className="container-page py-7 sm:py-10"
         aria-labelledby="departments"
@@ -62,9 +113,9 @@ export default async function HomePage() {
             {localize("Try again")}
           </Link>
         </div>
-      ) : result.data.length ? (
+      ) : (
         <PopularProducts products={result.data} signedIn={Boolean(auth)} />
-      ) : null}
+      )}
       {shops.length ? (
         <FeaturedShops shops={shops} />
       ) : (
