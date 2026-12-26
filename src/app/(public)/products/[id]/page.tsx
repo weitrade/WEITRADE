@@ -1,3 +1,4 @@
+import { signInPath } from "@/lib/auth/routes";
 import { translator } from "@/i18n/translate";
 import { getLocale } from "next-intl/server";
 import { T, Estimate } from "@/components/preferences";
@@ -268,7 +269,7 @@ export default async function ProductPage({
                 </form>
               ) : (
                 <Link
-                  href={`/login?next=${encodeURIComponent(`/products/${product.id}`)}`}
+                  href={signInPath(`/products/${product.id}`)}
                   className="market-link"
                 >
                   <Heart size={18} aria-hidden="true" />{" "}

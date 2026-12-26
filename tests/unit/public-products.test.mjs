@@ -65,8 +65,8 @@ test("public product sort values are stable", () => {
 
 test("public product routes exist", async () => {
   const files = [
-    "src/app/(public)/products/page.tsx",
-    "src/app/(public)/products/loading.tsx",
+    "src/app/(public)/products/(list)/page.tsx",
+    "src/app/(public)/products/(list)/loading.tsx",
     "src/app/(public)/products/[id]/page.tsx",
     "src/app/(public)/products/[id]/not-found.tsx",
   ];

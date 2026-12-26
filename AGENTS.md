@@ -8,14 +8,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
-
 # Weitrade agent notes
 
 ## Scope and current phase
@@ -77,7 +69,7 @@ Before reporting completion, run: `npm run test:unit`, `npm run test:db`, `npm r
 
 ## UI and design conventions
 
-- Preserve the Weitrade visual identity: forest green (`brand`), terracotta accent, warm canvas, Manrope body, DM Sans display and Fraunces italic editorial accents. Reuse `src/components/ui/*` and design tokens rather than introducing a new design system.
+- Preserve the Weitrade visual identity: deep marketplace blue (`brand`, `#0761e5` primary, `#041c49` hero/theme colour), blue `accent` scale, cool white/`surface-muted` canvas, Manrope body, DM Sans display and Fraunces italic editorial accents. Reuse `src/components/ui/*` and design tokens rather than introducing a new design system.
 - Approved shop brand palettes live in `src/config/shop-theme.ts` (forest, terracotta, gold, ocean, plum, rose, sage, ink). Storefront previews/editor use palette CSS variables; unknown values fall back to forest. Do not allow arbitrary hex colours from sellers.
 - Use `next/link` (`Link` or `ButtonLink`) for internal navigation. Use shared components (`Alert`, `Badge`, `Button`, `Card`, `EmptyState`, `PageHeader`, `StatusBadge`, modals) for consistency and accessibility.
 - Keep mobile layouts usable at 390px: avoid fixed-width content, allow buttons/headings to wrap, ensure modals are scrollable and closeable via Escape/backdrop, keep labels and focus states accessible (the admin moderation modal already handles this). Decorative absolute shapes should stay inside `overflow-hidden` containers.

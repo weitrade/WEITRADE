@@ -3,7 +3,9 @@ import "server-only";
 import { redirect } from "next/navigation";
 
 import { getAccountSecurity, type AccountSecurityContext } from "@/lib/auth/mfa-server";
+import { signInPath } from "@/lib/auth/routes";
 import { getAuthContext, type AuthContext } from "@/lib/auth/session";
+import { safeNextPath } from "@/lib/utils";
 import type { AppRole } from "@/types/domain";
 
 /** Require any signed-in user; otherwise send them to login with a safe next path. */
@@ -11,7 +13,7 @@ export async function requireUser(nextPath: string): Promise<AuthContext> {
   const auth = await getAuthContext();
 
   if (!auth) {
-    redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+    redirect(signInPath(safeNextPath(nextPath, "")));
   }
 
   return auth;

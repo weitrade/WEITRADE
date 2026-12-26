@@ -46,7 +46,7 @@ Supabase project may incur cost: get the owner's approval first.
 
 ## 3. Existing backup coverage
 
-Latest backup: `.backup-phase3e-20261221/` (204 files).
+Local backups (`.backup-*/`) are git-ignored and no longer committed; use Git history to recover earlier versions.
 
 Covers:
 - `src/` (app, components, config, lib, proxy, types, instrumentation)

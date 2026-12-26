@@ -1,5 +1,6 @@
 "use server";
 
+import { signInPath } from "@/lib/auth/routes";
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -17,7 +18,7 @@ export async function addToCartAction(formData: FormData) {
   const supabase = await createClient();
   const { userId } = await auth();
   if (!userId) {
-    redirect(`/login?next=/products/${productId}`);
+    redirect(signInPath(`/products/${productId}`));
   }
   const { error } = await supabase.rpc("add_to_cart", {
     p_product_id: productId,
