@@ -1,3 +1,4 @@
+import { signInPath } from "@/lib/auth/routes";
 import { translator } from "@/i18n/translate";
 import { getLocale } from "next-intl/server";
 import {
@@ -229,7 +230,7 @@ export default async function SellerOnboardingPage({
                 {localize("Create an account")} <ArrowRight size={17} />
               </ButtonLink>
               <ButtonLink
-                href="/login?next=%2Fseller%2Fonboarding"
+                href={signInPath("/seller/onboarding")}
                 variant="outline-light"
               >
                 {localize("Sign in to apply")}

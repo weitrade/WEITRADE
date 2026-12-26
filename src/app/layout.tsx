@@ -43,7 +43,6 @@ export const metadata: Metadata = {
     "online shopping",
     "independent shops",
     "multi-vendor marketplace",
-    "international marketplace",
     "Weitrade",
   ],
   openGraph: {

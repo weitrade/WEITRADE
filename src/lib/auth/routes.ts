@@ -17,6 +17,17 @@ export function isProtectedPath(pathname: string): boolean {
   );
 }
 
+/**
+ * Direct Clerk sign-in URL that returns through /post-auth to `nextPath`.
+ * Skips the legacy /login shim so protected routes redirect only once.
+ */
+export function signInPath(nextPath?: string | null): string {
+  const redirectUrl = nextPath
+    ? `/post-auth?next=${encodeURIComponent(nextPath)}`
+    : "/post-auth";
+  return `/sign-in?redirect_url=${encodeURIComponent(redirectUrl)}`;
+}
+
 export function isAuthEntryPath(pathname: string): boolean {
   return pathname === "/login" || pathname === "/register";
 }

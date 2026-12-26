@@ -1,5 +1,6 @@
 "use server";
 
+import { signInPath } from "@/lib/auth/routes";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -19,7 +20,7 @@ export async function toggleShopFollowAction(formData: FormData) {
 
   if (!auth) {
     const destination = slug ? `/shop/${slug}` : nextPath || "/";
-    redirect(`/login?next=${encodeURIComponent(destination)}`);
+    redirect(signInPath(destination));
   }
   if (!shopIdResult.success) return;
 
@@ -56,7 +57,7 @@ export async function toggleSellerFollowAction(formData: FormData) {
   const nextPath = safeNextPath(String(formData.get("nextPath") ?? ""), "");
 
   if (!auth) {
-    redirect(`/login?next=${encodeURIComponent(nextPath || "/")}`);
+    redirect(signInPath(nextPath || "/"));
   }
   if (!sellerIdResult.success) return;
 

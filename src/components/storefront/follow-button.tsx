@@ -1,5 +1,6 @@
 "use client";
 
+import { signInPath } from "@/lib/auth/routes";
 import { Heart, LoaderCircle, UserPlus } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useTransition } from "react";
@@ -36,7 +37,7 @@ export function FollowShopButton({
     return (
       <div className={cn("flex flex-wrap items-center gap-2", className)}>
         <a
-          href={`/login?next=${encodeURIComponent(`/shop/${slug}`)}`}
+          href={signInPath(`/shop/${slug}`)}
           className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-[var(--shop-border)] bg-surface px-3 text-xs font-semibold text-[var(--shop-deep)] transition hover:border-[var(--shop-accent)] hover:bg-[var(--shop-soft)]"
         >
           <UserPlus aria-hidden="true" className="size-4" />
@@ -119,7 +120,7 @@ export function FollowSellerButton({
   if (!signedIn) {
     return (
       <a
-        href={`/login?next=${encodeURIComponent(nextPath)}`}
+        href={signInPath(nextPath)}
         className={cn(
           "inline-flex min-h-9 items-center gap-2 rounded-xl border border-line px-3 text-xs font-semibold text-ink-soft transition hover:border-brand-300 hover:text-brand-800",
           className,

@@ -36,3 +36,10 @@ pnpm-debug.log*
 Thumbs.db
 
 /.wt-lab/
+
+# generated reports, screenshots and local backups
+/.backup-*/
+/artifacts/
+/docs/frontend-audit/
+/playwright-report/
+/test-results/

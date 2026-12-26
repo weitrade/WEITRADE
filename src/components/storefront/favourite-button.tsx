@@ -1,5 +1,6 @@
 "use client";
 
+import { signInPath } from "@/lib/auth/routes";
 import { translator } from "@/i18n/translate";
 import { useLocale } from "next-intl";
 import { Heart } from "lucide-react";
@@ -47,7 +48,7 @@ export function FavouriteButton({
   if (!signedIn) {
     return (
       <Link
-        href={`/login?next=${encodeURIComponent(`/products/${productId}`)}`}
+        href={signInPath(`/products/${productId}`)}
         aria-label={localize("Sign in to save to wishlist")}
         title={localize("Sign in to save to wishlist")}
         className={base}
